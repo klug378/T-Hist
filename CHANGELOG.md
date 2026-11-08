@@ -4,11 +4,18 @@
 
 #### Terms used in this document
 
-- The term `old version` means `T-Hist` `0.30.alpha7` from 2003, and earlier versions.
+- The term `old versions` means `T-Hist` `0.30.alpha7` from 2003 and earlier versions of the utility, and the term `new versions` means versions `1.x.x`.
 
 - The term `parameter` means parameter in the configuration file.
 
 - The terms `group`, `group of addresses` means an address defined in the `Addr` parameter or in the `-a` command-line option with at least one wildcard char `*`.
+
+## [1.9.0] - 2026-11-09
+
+#### Changed
+
+- When sorting addresses, network numbers within each group are now ordered lexicographically. For example, the addresses `2:203/*` in the statistics will precede
+  the addresses `2:50/*`. (In previous versions, network numbers were ordered as integers, so addresses `2:50/*` preceded the addresses`2:203/*`.)
 
 ## [1.8.4] - 2026-11-05
 
