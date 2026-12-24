@@ -10,6 +10,18 @@
 
 - The terms `group`, `group of addresses` means an address defined in the `Addr` parameter or in the `-a` command-line option with at least one wildcard char `*`.
 
+## [1.10.0] - 2026-12-24
+
+#### Added
+
+- The sample configuration file [t-hist.ctl](./doc/t-hist.ctl) has been added with a detailed description of all parameters **in English**.
+  The sample configuration file with a detailed description of all parameters **in Russian** has been renamed to [t-hist-ru.ctl](./doc/t-hist-ru.ctl).
+
+#### Fixed
+
+- Fixed an issue when truncating a binary log of the 3rd version of the native `T-Hist` format (if a non-zero `CutHistory` parameter is specified).
+  Records preserving in the binary log after truncating were one byte shorter, and were considered incorrect at next log processing.
+
 ## [1.9.0] - 2026-11-09
 
 #### Changed
@@ -362,9 +374,9 @@ in the binary logs of The Brake! mailer only session records will be processed. 
   dmphist /var/log/fido/binlog1.dat /var/log/fido/binlog2.dat -w- -u-
   ```
 
-- Added the ability to cut the KittenMail binary logs when the `CutHistory` parameter is not zero. At the moment, `T-Hist` can cut the binary logs of the following
-  formats/mailers: Binkd, T-Mail old and new formats, KittenMail and the binary logs of all versions of the native 'T-Hist' format. Other supported formats are
-  not cutted and the `CutHistory` parameter is ignored.
+- Added the ability to truncate the KittenMail binary logs when the `CutHistory` parameter is not zero. At the moment, `T-Hist` can truncate the binary logs of the
+  following formats/mailers: Binkd, T-Mail old and new formats, KittenMail and the binary logs of all versions of the native 'T-Hist' format. Other supported formats
+  are not truncated and the `CutHistory` parameter is ignored.
 
 - Developed and fully supported by the all utilities the 2nd version of the 64-bit native `T-Hist` format of binary logs (`T-Hist` format, version 2). Possessing all
   the advantages of the 1st version of the format, the 2nd version significantly reduce the size of the binary log file thanks to variable-length records.

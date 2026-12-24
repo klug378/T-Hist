@@ -91,6 +91,9 @@ Use a patch with the T-Mail new format if:
 6. In the Binkd configuration file, uncomment one of the two parameters `fdouthist`/`fdinhist` (no matter which one)
    and specify the file name of the new binary log. If both parameters are uncomment, then the file name from `fdouthist` will be used.
 
-   Now, if you have not commented out the `binlog` parameter, Binkd will write the session history to both the native binary log and the new one.
+   Now, Binkd will write the session history to both the native binary log (specified in the `binlog` parameter) and the new one.
+
+   If you have previously used any of the patches, and now decided to change the format of the new binary log, then after applying the new patch,
+   delete the binary log file of the previous format.
 
 7. Specify a new binary log in the `T-Hist` configuration file to create statistics on it.

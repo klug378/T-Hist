@@ -1,105 +1,120 @@
 
                ┌───────────────────────────────────────────────┐
-               │ ░░░▒▒▒▓▓▓███   Links Statistic   ███▓▓▓▒▒▒░░░ │
+               │ ░░░▒▒▒▓▓▓███   Link Statistics   ███▓▓▓▒▒▒░░░ │
                └───────────────────────────────────────────────┘
 
-             From 0:00:00 to 23:59:59, 09 September 2026, Wednesday
+                  From: 13:00:00, 22 December 2026, Tuesday
+                  To  :  1:00:00, 23 December 2026, Wednesday
 
-╔═════════════════╦═══════════════════════════╦═════════╦═════════════╦═══════╗
-║                 ║      Sessions / Time      ║  Time   ║   Traffic   ║  CPS  ║
-║     Address     ╠═════════════╦═════════════╣ online  ╠══════╦══════╣       ║
-║Prot             ║   Incoming  ║   Outgoing  ║ In+Out  ║ Rcvd ║ Sent ║bytes/s║
-╠│════════════════╬═══╤═════════╬═══╤═════════╬═════════╬══════╬══════╬═══════╣
-║√ 2:46/49        ║  -│ -:--:-- ║  3│ 0:00:03 ║ 0:00:03 ║     0║  8.7k║   4477║ 184.21.241.190, fidotallinn.ddns.net, EEStation, Tallinn, Esto
-║√ 2:50/72        ║ 25│ 0:00:25 ║  3│ 0:00:03 ║ 0:00:28 ║     0║  7.5k║   3861║ 44.145.151.190, fido72.shad.su, s.system.pvt, vladivostok,russ
-║√ 2:50/700       ║283│ 0:04:45 ║  -│ -:--:-- ║ 0:04:45 ║     0║186.5k║   6366║ 4.127.116.81, CyberPunk Village Nest, Russia
-║√ 2:201/127      ║141│ 0:02:23 ║ 13│ 0:00:13 ║ 0:02:36 ║     0║ 18.2k║   2669║ 2a06:6ccf:c::22, astraea.ddns.net, Submarine Pilot, Bandhagen,
-║√ 2:203/910      ║  -│ -:--:-- ║ 24│ 0:06:05 ║ 0:06:05 ║     0║ 66.4k║    246║ 61.129.161.78, 1celand1.duckdns.org, Rabarber North, Skellefte
-║√ 2:280/5003     ║  -│ -:--:-- ║  2│ 0:00:02 ║ 0:00:02 ║     0║ 58.6k║  60029║ 2a01:b455:6a9f:1:f1df:2:38f:5003, fido.ddutch.nl, Double Dutch
-║√ 2:280/5555     ║ 11│ 0:00:17 ║  3│ 0:00:04 ║ 0:00:21 ║ 15.9k║  7.5k║   1721║ 200f:2c01:210f:f0f:f1df:2:38f:5555, fido.vlist.eu, Nieuw Schno
-║√ 2:292/854      ║ 12│ 0:00:13 ║  1│ 0:00:01 ║ 0:00:14 ║301.7k║ 58.3k║  46088║ 2a01:2c03:110d:7d00:f1d0:4:380:5555, fido.vlist.eu, Nieuw Schn
-║√ 2:301/1        ║  -│ -:--:-- ║285│ 0:05:08 ║ 0:05:08 ║759.8k║ 86.3k║  12743║ 184.18.76.143, fnthub.abad1dea.to, Bufferzone, Zug, Switzerlan
-║√ 2:382/736      ║ 11│ 0:00:11 ║ 54│ 0:00:54 ║ 0:01:05 ║  3.7k║136.3k║   4781║ 2a06:de8f:f:1::1:32, ftn.jegor.net, Jegornet, Belgrade, Serbia
-║√ 2:400/814      ║  3│ 0:00:03 ║  -│ -:--:-- ║ 0:00:03 ║     0║     0║      0║ 146.134.116.42, Gurman IP Station, Bat-Yam, Israel
-║√ 2:463/68       ║ 29│ 0:00:34 ║ 30│ 0:01:02 ║ 0:01:36 ║  3.1k║149.6k║  17386║ 151.69.139.106, 151.69.139.106, Lucky Carrier, Kiev, Ukraine
-║√ 2:463/1331     ║  -│ -:--:-- ║  6│ 0:00:06 ║ 0:00:06 ║     0║ 10.6k║   3632║ 2a02:c0cf:3:df::276:d001, hugayda.dolik.dev, Hugayda Station,
-║  2:467/888      ║  -│ -:--:-- ║  1│ 0:00:04 ║ 0:00:04 ║     0║     0║      0║ 197.17.1.37, fido.paket.ua
-║√ 2:469/122      ║ 29│ 0:00:31 ║ 89│ 0:01:30 ║ 0:02:01 ║ 11.1k║258.6k║   5525║ 200f:57f:7f:77a:f1df:2:568:222, fidonet.zuram.net, UnderWorld,
-║√ 2:550/278      ║  2│ 0:00:02 ║169│ 0:02:56 ║ 0:02:58 ║     0║ 18.1M║ 206524║ 2a03:620f:fff6::69, f278.n550.unixoid.su, XPGE, Moscow, Russia
-║√ 2:5001/100     ║137│ 0:02:17 ║374│ 0:07:36 ║ 0:09:53 ║  2.2k║179.9M║ 696434║ 2602:d02f:d00f:5d7d:f:7dab:911f:901, f100.5001.ru, Postmortem,
-║√ 2:5010/275     ║  -│ -:--:-- ║ 57│ 0:06:05 ║ 0:06:05 ║     0║ 58.3k║    251║ 2a0c:934f:673:6554:f1df:2:601f:375, fido.chevtaev.ru, ec, Chel
-║√ 2:5010/352     ║  1│ 0:00:01 ║ 16│ 0:00:26 ║ 0:00:27 ║   901║114.0M║   6.0M║ 93.181.33.126, f352.sage.su, f352.sage.su, Chelyabinsk, Russia
-║√ 2:5015/46      ║ 13│ 0:00:13 ║126│ 0:02:07 ║ 0:02:20 ║ 10.9k║236.3k║   3617║ 61.108.1.155, f46n5015z2.ddns.net, NIL_BBS, Nizhny Novgorod, R
-║√ 2:5019/40      ║ 48│ 0:00:48 ║  8│ 0:00:08 ║ 0:00:56 ║     0║129.8k║  33249║ 200f:57f:2f14:ce9:f1df:2:5019:50, fido.ganjanetwork.ru, GaNJaN
-║√ 2:5020/101     ║ 46│ 0:00:46 ║ 55│ 0:00:55 ║ 0:01:41 ║     0║ 66.9k║   2448║ 93.18.64.142, n5020.ru, akf, Moscow, USSR
-║√ 2:5020/113     ║ 28│ 0:00:32 ║  -│ -:--:-- ║ 0:00:32 ║ 26.9k║ 32.1k║   6052║ 175.105.142.43, Minas Anor, Moscow, Russia
-║  2:5020/290     ║  2│ 0:00:04 ║1100 0:18:26 ║ 0:18:30 ║     0║     0║      0║ 200f:57f:dd7b:bc1c:f1df:2:5020:390, f290.bbsystem.org, Ultima
-║√ 2:5020/378     ║  5│ 0:00:07 ║  -│ -:--:-- ║ 0:00:07 ║     0║ 62.4k║  15985║ 91.25.129.111, klug, Moscow, Russia
-║√ 2:5020/556     ║  -│ -:--:-- ║1100 0:23:41 ║ 0:23:41 ║     0║     0║      0║ 44.65.83.54, fido.lushnikov.net, f556.n5020.z2.fidonet.net, Mo
-║√ 2:5020/570     ║ 10│ 0:00:44 ║204│ 0:09:00 ║ 0:09:44 ║  3.0k║ 66.6M║ 129371║ 212.141.143.76, altynclub.ru, Altyn Station, Moscow, Russia
-║√ 2:5020/806     ║  2│ 0:02:59 ║  6│ 0:03:00 ║ 0:05:59 ║     0║850.8M║   7.1M║ 92.122.159.176, fido.r2akt.ru, Elinora Station, Shchyolkovo, M
-║√ 2:5020/830     ║  -│ -:--:-- ║ 55│ 0:00:56 ║ 0:00:56 ║     0║136.0k║   4975║ 44.154.106.154, 839.ru, TITANIC Station IP, Moscow, Russia, ht
-║√ 2:5020/837     ║137│ 0:02:17 ║ 64│ 0:01:04 ║ 0:03:21 ║     0║ 77.2k║   2471║ 88.159.23.40, nightbbs.ru, Night BBS, Moscow, Russia
-║√ 2:5020/921     ║  4│ 0:00:13 ║193│ 0:05:17 ║ 0:05:30 ║   303║ 32.9M║ 150409║ 260f:70ff:c201:1:f1df:2:5020:921, fido.bibirevo.net, Abdulla T
-║√ 2:5020/1042    ║  6│ 0:00:06 ║ 19│ 0:00:21 ║ 0:00:27 ║  8.1k║ 40.3k║   3310║ 2000:57f:dcdf:f:f1df:2:5020:1042, f1042.g0x.ru, f1042.g0x.ru:3
-║√ 2:5020/1146    ║ 17│ 0:01:02 ║235│ 0:05:43 ║ 0:06:45 ║  2.0k║ 17.5M║  68859║ 194.132.34.139, 194.132.34.139, Merlin BBS (IP Line), TCP/IP 1
-║√ 2:5020/1200    ║  5│ 0:01:05 ║  6│ 0:00:06 ║ 0:01:11 ║194.9M║128.5k║   3.0M║ 81.84.135.154, f1200.metal.ru, MetNet Information Center, Mosc
-║√ 2:5020/1477    ║ 47│ 0:00:47 ║  9│ 0:00:11 ║ 0:00:58 ║     0║ 64.1M║   9.1M║ 92.189.13.197, fp.mimonet.fr, m0d3m's_station, Moscow--Russia
-║√ 2:5020/1668    ║  9│ 0:00:45 ║  -│ -:--:-- ║ 0:00:45 ║     0║ 41.3k║   1244║ 94.13.126.24, 94.13.126.24, First Encounters/Binkp, CCCP, Mosc
-║√ 2:5020/2179    ║122│ 0:02:44 ║  -│ -:--:-- ║ 0:02:44 ║     0║113.6M║   1.9M║ 94.164.149.142, CITODell, Moscow, Russia
-║√ 2:5020/2332    ║ 95│ 0:01:35 ║ 80│ 0:01:34 ║ 0:03:09 ║     0║115.9M║   2.1M║ 2a0f:5f8:d012:fe82::2, fido.feliksas.lv, Felinas, Riga, Latvia
-║√ 2:5020/2992    ║119│ 0:02:05 ║  5│ 0:00:05 ║ 0:02:10 ║     0║173.6k║  29639║ 151.144.72.107, Donskoy, Haifa, Israel
-║√ 2:5020/3452    ║  -│ -:--:-- ║  3│ 0:00:03 ║ 0:00:03 ║     0║  7.5k║   3864║ 88.121.104.34, fido.babon.ru, Panzer station II, Moscow, Russi
-║√ 2:5020/4096    ║ 23│ 0:00:23 ║ 53│ 0:00:53 ║ 0:01:16 ║     0║ 66.7k║   2532║ 36.127.77.101, fido.pochek.net, 4K_System, Moscow, Russia
-║√ 2:5020/4441    ║186│ 0:03:06 ║309│ 0:05:10 ║ 0:08:16 ║ 17.2M║ 83.7k║ 148571║ 61.65.152.100, fido.ym-com.net, Dread's Citadel, Moscow
-║√ 2:5020/5452    ║  7│ 0:00:08 ║1000 0:17:04 ║ 0:17:12 ║   336║188.9k║  48452║ 200f:57f:2f0a:978:f1df:2:5020:715, fido.huba715.ru, New World#
-║√ 2:5020/5480    ║ 24│ 0:00:26 ║  -│ -:--:-- ║ 0:00:26 ║     0║ 50.6k║  51834║ 78.111.11.101, 78.111.11.101, Galaktika (IP line), TCP/IP 2, S
-║√ 2:5020/9696    ║  -│ -:--:-- ║ 89│ 0:03:07 ║ 0:03:07 ║     0║113.9M║ 835578║ 2a01:3167:9f8b:da0f:7655:4cff:fe6d:5c65, skovpen.org, SDS, Mos
-║√ 2:5020/12000   ║  -│ -:--:-- ║ 90│ 0:19:08 ║ 0:19:08 ║     0║ 16.9M║  15503║ 36.139.141.45, fluid.fidoman.ru, OpenWRT/Netgear WNDR3700v2, V
-║√ 2:5021/29      ║ 10│ 0:00:10 ║  3│ 0:00:03 ║ 0:00:13 ║     0║120.9k║  61940║ 81.178.149.41, kosivtsov.ru, All-Privet, Tver, Russia
-║√ 2:5022/0       ║ 13│ 0:00:13 ║  -│ -:--:-- ║ 0:00:13 ║  1.2k║     0║   1272║ 211.11.16.148, Peak Power, Tula, Russia
-║√ 2:5022/2       ║  -│ -:--:-- ║ 83│ 0:01:25 ║ 0:01:25 ║     0║187.4k║   4363║ 211.11.16.148, peakpower.keenetic.name, Peak Power, Tula, Russ
-║√ 2:5023/11      ║  1│ 0:00:01 ║  -│ -:--:-- ║ 0:00:01 ║  2.1k║     0║   2212║ 61.147.127.48, ZIV and Co., Kaluga, Russia
-║√ 2:5023/24      ║ 30│ 0:00:30 ║185│ 0:15:32 ║ 0:16:02 ║ 39.0k║114.2M║ 140332║ 108.124.39.11, wfido.ru, Hobbit Station, Kaluga, Russia
-║√ 2:5026/49      ║  -│ -:--:-- ║ 18│ 0:00:18 ║ 0:00:18 ║     0║ 33.0k║   3765║ 84.141.147.166, www.ispu.ru, HardwareBBS, Ivanovo, Russia
-║√ 2:5030/49      ║110│ 0:02:15 ║ 26│ 0:00:26 ║ 0:02:41 ║ 21.6k║184.3k║   8110║ 2a06:9dcf:28:f:a:50ff:fe9d:fba1, fido.netart.group, space stat
-║√ 2:5030/115     ║276│ 0:04:36 ║ 53│ 0:00:54 ║ 0:05:30 ║ 25.6k║127.7k║   4362║ 91.151.199.24, f115.spb.ru, EdgeCity, St.Petersburg, Russia
-║√ 2:5030/731     ║  1│ 0:00:01 ║  4│ 0:00:30 ║ 0:00:31 ║   510║124.6k║   4134║ 216.61.131.1, f731.s0t.ru, s0t.ru, s0t@s0t.ru, t.me/s0tru, Pet
-║√ 2:5030/1081    ║138│ 0:02:18 ║226│ 0:03:57 ║ 0:06:15 ║     0║368.7k║   3044║ 193.76.101.26, f1081.n5030.ru, Crow's_nest, SPb, Russia
-║√ 2:5030/1115    ║  -│ -:--:-- ║  3│ 0:00:03 ║ 0:00:03 ║     0║  8.7k║   4485║ 91.151.199.25, f1115.spb.ru, EdgeCity II, St.Petersburg, Russi
-║√ 2:5030/1474    ║ 71│ 0:01:11 ║  -│ -:--:-- ║ 0:01:11 ║     0║ 78.3k║  40126║ 36.142.29.114, 36.142.29.114, Thunder_Station, St.Petersburg--
-║√ 2:5031/71      ║  -│ -:--:-- ║  6│ 0:00:06 ║ 0:00:06 ║     0║128.5k║  43871║ 187.133.75.83, guardcrew.zori.ru, other2ide, Murmansk--Russia
-║√ 2:5034/13      ║  -│ -:--:-- ║317│ 0:05:29 ║ 0:05:29 ║     0║178.9M║   1.0M║ 194.132.19.17, fido.cryptonets.ru, -= Last Station =-, Moscow,
-║√ 2:5049/6       ║ 24│ 0:00:24 ║  3│ 0:00:03 ║ 0:00:27 ║     0║  7.5k║   3866║ 94.115.141.82, niaz.noip.me, NT, Kazan-Russia
-║√ 2:5051/44      ║ 70│ 0:01:10 ║379│ 0:06:29 ║ 0:07:39 ║     0║179.9M║ 943668║ 4.187.162.102, fido.pdp11.ru, Digital, Simbirsk--Russia
-║√ 2:5053/58      ║  7│ 0:00:07 ║ 12│ 0:00:18 ║ 0:00:25 ║   930║ 22.9k║   1880║ 2a02:2acf:6dc2:2ccf:f1df:2:5053:58, fido.kruglikov.info, Aroun
-║√ 2:5055/73      ║  -│ -:--:-- ║113│ 0:02:07 ║ 0:02:07 ║     0║113.9M║   1.6M║ 31.127.157.115, node73.daemony.ru, Last Day station, Volgograd
-║√ 2:5057/19      ║ 22│ 0:00:22 ║107│ 0:01:48 ║ 0:02:10 ║     0║202.3k║   3767║ 2a02:2acf:657f:4a37:f1df:2:5057:19, fido.fligel.su, Pioneer`s
-║√ 2:5058/104     ║  1│ 0:00:01 ║  9│ 0:00:09 ║ 0:00:10 ║     0║253.0k║  51818║ 91.198.146.13, math.ydns.eu, Math, Orsk, Russia
-║√ 2:5060/90      ║281│ 0:04:45 ║  3│ 0:00:03 ║ 0:04:48 ║     0║  7.5k║   3866║ 2a0e:9085:49:1::9, f90.siriusnet.ru, Sirius, Taganrog, Russia
-║√ 2:5060/900     ║  -│ -:--:-- ║  4│ 0:00:04 ║ 0:00:04 ║     0║123.8k║  63414║ 2a0e:9085:49:1::a, fido.siriusnet.ru, Sirius-IP, Taganrog, Rus
-║√ 2:5061/15      ║ 24│ 0:00:24 ║ 68│ 0:01:08 ║ 0:01:32 ║     0║ 84.3k║   2541║ 2a0f:6e6f:2f:27a5::2, f15.n5061.z2.binkp.net, Cops' Station, R
-║√ 2:5066/18      ║  -│ -:--:-- ║  3│ 0:00:03 ║ 0:00:03 ║     0║  7.5k║   3867║ 61.108.3.151, ftn.mrdl.ru, The JJMs HardWork BBS, Cheboxary, R
-║√ 2:5075/35      ║140│ 0:12:16 ║  6│ 0:00:11 ║ 0:12:27 ║     0║ 23.8k║   2220║ 2a02:80cf:1:f:f1df:2:5074:45, fido.subbotin.org, FireFox Stati
-║√ 2:5075/128     ║  -│ -:--:-- ║190│ 1:43:12 ║ 1:43:12 ║     0║ 51.0M║  12562║ 2a02:f2cf:22a1:f:f1df:2:5074:228, fido.dewy.ru, Dewy News, Tog
-║√ 2:5080/102     ║ 24│ 0:00:24 ║  -│ -:--:-- ║ 0:00:24 ║     0║     0║      0║ 211.129.111.34, 211.129.111.34, Grumbler server, Ekaterinburg,
-║√ 2:5090/138     ║141│ 0:02:23 ║ 76│ 0:01:16 ║ 0:03:39 ║     0║230.1k║   6201║ 91.193.12.2, f138.n5090.krnet.ru, SkyStation, Krasnoyarsk--Rus
-║√ 2:5095/20      ║ 95│ 0:01:36 ║  9│ 0:00:09 ║ 0:01:45 ║     0║132.8k║  27210║ 200f:57f:37:7ab::3, fido.stabilis.ru, Stabilis Systems, Inc.,
-║√ 2:6035/3       ║144│ 0:02:25 ║109│ 0:01:50 ║ 0:04:15 ║  7.9k║143.2k║   2581║ 45.11.151.138, 45.11.151.138, Esquire Station, Zheleznogorsk,
-║√ 2:6078/1       ║  1│ 0:00:02 ║  3│ 0:00:03 ║ 0:00:05 ║     0║  7.5k║   2578║ 82.118.133.127, 82.118.133.127, Techno Music BBS, Kaliningrad,
-║√ 2:6090/1       ║ 46│ 0:00:46 ║  6│ 0:00:06 ║ 0:00:52 ║     0║129.4k║  44202║ 108.195.117.118, fido.mic6090.pp.ru, 6090Net, Krasnoyarsk-26,
-╚═════════════════╩═══╧═════════╩═══╧═════════╩═════════╩══════╩══════╩═══════╝
+╔══════════════════╦═══════════════════════════╦═════════╦═════════════╦══════╗
+║                  ║      Sessions / Time      ║  Time   ║   Traffic   ║  CPS ║
+║     Address      ╠═════════════╦═════════════╣ online  ╠══════╦══════╣ bytes║
+║pwd            lst║   Incoming  ║   Outgoing  ║ In+Out  ║ Rcvd ║ Sent ║ /sec ║
+╠│════════════════│╬═══╤═════════╬═══╤═════════╬═════════╬══════╬══════╬══════╣
+║√ 2:201/127      √║  9│ 0:00:09 ║  6│ 0:00:06 ║ 0:00:15 ║     0║ 84.6K║ 16.9K║ 185.86.104.234; Submarine Pilot; Bandhagen, Sweden; Sergey Semernin
+║√ 2:203/910      √║  -│ -:--:-- ║  5│ 0:00:38 ║ 0:00:38 ║     0║ 83.1K║ 20.7K║ 109.124.181.15; 1celand1.duckdns.org; Rabarber Norr; Skelleftea, Sweden; Alexey Matrosov
+║√ 2:280/5555     √║  -│ -:--:-- ║  4│ 0:00:04 ║ 0:00:04 ║     0║ 83.1K║ 20.7K║ 2001:1c02:1101:e900:f1d0:2:280:5555; fido.vlist.eu; Nieuw Schnoord; Driebergen, NL; Michiel van der Vlist
+║√ 2:301/1        √║  -│ -:--:-- ║ 17│ 0:00:17 ║ 0:00:17 ║ 10.0K║437.0K║111.7K║ 2a00:41c0:d185:19:87:131:0:d; fnthub.abad1dea.to; Bufferzone; Zug, Switzerland; Alisha Stutz
+║√ 2:400/814      √║  1│ 0:00:01 ║  -│ -:--:-- ║ 0:00:01 ║     0║     0║     0║ 147.235.223.127; Gurman IP Station; Bat-Yam, Israel; Roman Gurevitch
+║√ 2:46/49        √║  -│ -:--:-- ║  8│ 0:00:37 ║ 0:00:37 ║     0║ 85.2K║ 12.1K║ 185.31.242.190; fidotallinn.ddns.net; EEStation; Tallinn, Estonia; Henri Laan
+║√ 2:463/68       √║  8│ 0:00:08 ║  7│ 0:00:11 ║ 0:00:19 ║462.1K║ 86.5K║137.1K║ 198.18.0.48; fido.happy.kiev.ua; Lucky Carrier; Kiev, Ukraine; Pavel Gulchouck <gul@gul.kiev.ua>
+║√ 2:463/1331     √║  -│ -:--:-- ║  4│ 0:00:04 ║ 0:00:04 ║     0║ 83.8K║ 27.9K║ 2a03:b0c0:3:d0::177:d001; hugayda.dolik.dev; Hugayda Station; Kyiv, Ukraine; Andriy Dzedolik
+║√ 2:469/122      √║  -│ -:--:-- ║  7│ 0:00:07 ║ 0:00:07 ║     0║ 95.4K║ 15.9K║ 2001:470:71:77b:f1d0:2:469:122; fidonet.zuram.net; UnderWorld; Kishinev, Moldova; Sergey Zabolotny
+║√ 2:50/8         √║  -│ -:--:-- ║  1│ 0:00:01 ║ 0:00:01 ║     0║   718║   718║ 92.255.232.250; PULSAR2; Kirov, Russia; Daniil Ustuzaninov
+║√ 2:50/72        √║  5│ 0:00:05 ║  6│ 0:00:35 ║ 0:00:40 ║     0║ 83.8K║ 20.9K║ 45.146.152.190; s.system.pvt; vladivostok,russia; Sergey_Lazaretov
+║√ 2:50/90        √║  -│ -:--:-- ║ 13│ 0:00:13 ║ 0:00:13 ║     0║843.9K║ 76.7K║ 2a0e:8086:ad:1::118; fr90.siriusnet.ru; Sirius; Muravlenko, Russia; Andrey Kharchenko
+║√ 2:5001/100     √║ 15│ 0:00:15 ║ 19│ 0:00:21 ║ 0:00:36 ║ 14.2K║591.7K║ 30.2K║ 2603:c020:c00f:4d7e:0:7dac:811f:801; Postmortem; Kemerovo; Dmitry Protasoff
+║√ 2:5004/67      √║  -│ -:--:-- ║  4│ 0:00:04 ║ 0:00:04 ║     0║ 83.1K║ 20.7K║ 2a03:e2c0:5a7::2; cats-pleasure.stabilis.ru; Cat's Pleasure; Omsk, Russia; Oksana Nechaeva
+║√ 2:5005/49      √║  6│ 0:00:06 ║  -│ -:--:-- ║ 0:00:06 ║     0║     0║     0║ 2001:470:ecba:2:f1d0:2:5005:49; Ulthar; Tomsk, Russia; Victor Sudakov
+║√ 2:5010/352     √║  -│ -:--:-- ║  5│ 0:00:05 ║ 0:00:05 ║     0║ 84.5K║ 28.1K║ 78.29.46.185; f352.sage.su; f352.sage.su; Chelyabinsk, Russia; Dmitriy Smirnov
+║√ 2:5015/46      √║  -│ -:--:-- ║  8│ 0:00:08 ║ 0:00:08 ║     0║ 93.9K║ 23.4K║ 62.109.1.155; f46n5015z2.ddns.net; NIL_BBS; Nizhny Novgorod, Russia; Nil Alexandrov
+║√ 2:5019/21      √║  3│ 0:00:03 ║  7│ 0:00:07 ║ 0:00:10 ║     0║ 85.3K║ 17.0K║ 92.241.103.218; gamayun.ru.net; Smile System; Smolensk, Russia; Yura Tsvetkov
+║√ 2:5020/52      √║  -│ -:--:-- ║  2│ 0:00:02 ║ 0:00:02 ║     0║  1.4K║  1.4K║ 93.77.165.60; fido.kip.ru; Mister_Postman_BBS; Moscow; Petr Didenko
+║√ 2:5020/101     √║  -│ -:--:-- ║  5│ 0:00:05 ║ 0:00:05 ║     0║ 86.9K║ 28.9K║ 94.29.75.242; n5020.ru; akf; Moscow, USSR; Andrey Frolov
+║√ 2:5020/113     √║  3│ 0:00:08 ║  -│ -:--:-- ║ 0:00:08 ║     0║ 83.1K║ 83.1K║ 176.106.243.53; Minas Anor; Moscow, Russia; Boris Paleev
+║√ 2:5020/290     √║  -│ -:--:-- ║ 11│ 0:00:48 ║ 0:00:48 ║     0║595.2K║ 33.0K║ 2001:470:dd7c:ac1d:f1d0:2:5020:290; f290.bbsystem.org; Ultima Thule; Noginsk, Russia; Andrew Kolchoogin
+║√ 2:5020/378     √║  2│ 0:00:14 ║  -│ -:--:-- ║ 0:00:14 ║     0║ 82.4K║  6.8K║ 92.36.104.125; klug; Moscow, Russia; Mikhail Markovskiy
+║√ 2:5020/400     √║  -│ -:--:-- ║ 52│ 0:00:54 ║ 0:00:54 ║     0║  2.1K║  1.0K║ 194.87.241.33; ddt.demos.su; Demos Plus; Moscow, Russia; Gatekeeper
+║√ 2:5020/556     √║  -│ -:--:-- ║104│ 0:02:42 ║ 0:02:42 ║     0║  2.3K║  2.3K║ 45.76.94.64; fido.lushnikov.net; f556.n5020.z2.fidonet.net; Moscow, Russia; Max Lushnikov
+║√ 2:5020/570     √║  -│ -:--:-- ║ 15│ 0:00:46 ║ 0:00:46 ║     0║793.4K║ 17.2K║ 213.141.144.86; altynclub.ru; Altyn Station; Moscow, Russia; Dima Krylov
+║√ 2:5020/715.100 √║  2│ 0:00:02 ║  -│ -:--:-- ║ 0:00:02 ║     0║ 97.3K║ 97.3K║ 2001:470:1f0b:879:e45c:504c:fe48:3f3f; FidoMailMobile; Zheleznodorozhny; Alex Barinov
+║√ 2:5020/806     √║ 11│ 0:00:11 ║  6│ 0:00:06 ║ 0:00:17 ║     0║ 94.4K║ 18.8K║ 93.123.250.176; fido.r2akt.ru; Elinora Station; Shchyolkovo, Moscow region, Russia; Sergey Dorozhkin
+║√ 2:5020/830     √║  -│ -:--:-- ║  4│ 0:00:04 ║ 0:00:04 ║     0║ 85.5K║ 28.5K║ 45.155.207.254; 830.ru; TITANIC Station IP; Moscow, Russia, http://www.830.ru; Denis Nikolaev
+║√ 2:5020/837     √║  8│ 0:00:08 ║ 20│ 0:10:00 ║ 0:10:08 ║     0║ 83.8K║ 83.8K║ 45.88.172.101; Night BBS; Moscow, Russia; Kirill Kaplin
+║√ 2:5020/921     √║  -│ -:--:-- ║  5│ 0:00:09 ║ 0:00:09 ║     0║ 90.5K║ 10.0K║ 77.50.200.20; fido.bibirevo.net; Abdulla Tukaew's Mail Station - Bibirevo.net; Moscow, Russia; Andrew Savin
+║√ 2:5020/1042    √║  -│ -:--:-- ║  2│ 0:00:02 ║ 0:00:02 ║     0║  2.1K║  1.0K║ 2001:470:dcd0:0:f1d0:2:5020:1042; f1042.2bd.net; f1042.2bd.net:24556; Moscow, Russia; Stas Mishchenkov, f58.n460.z2@gmail.com
+║√ 2:5020/1146    √║  -│ -:--:-- ║ 14│ 0:00:18 ║ 0:00:18 ║     0║110.9K║  6.1K║ 195.133.45.139; Merlin BBS (IP Line), TCP/IP 1; Russia, MO, Pyatnitsa village; Denis Dubodil
+║√ 2:5020/1200    √║  1│ 0:00:01 ║ 23│ 0:00:23 ║ 0:00:24 ║  5.9K║100.4K║ 35.4K║ 81.95.136.154; f1200.metal.ru; MetNet Information Center; Moscow, Russia; Oleg Blashuck
+║√ 2:5020/1477    √║  2│ 0:00:02 ║  5│ 0:00:05 ║ 0:00:07 ║     0║140.8K║ 46.9K║ 93.180.24.197; fp.mimonet.fr; m0d3m's_station; Moscow--Russia; nox
+║√ 2:5020/1668    √║  1│ 0:00:12 ║  -│ -:--:-- ║ 0:00:12 ║     0║     0║     0║ 95.24.126.24; First Encounters/Binkp; CCCP, Moscow; Viktor Nozhnov
+║√ 2:5020/2179    √║  4│ 0:00:04 ║  -│ -:--:-- ║ 0:00:04 ║     0║ 86.4K║ 86.4K║ 95.165.140.142; CITODell; Moscow, Russia; Pavel Rodionov
+║√ 2:5020/2332    √║  5│ 0:00:05 ║  8│ 0:00:08 ║ 0:00:13 ║     0║  3.0M║520.5K║ 2a01:4f9:c013:ee83::1; fido.feliksas.lv; Felinas; Riga, Latvia; Andrey Ignatov
+║√ 2:5020/2992    √║  6│ 0:00:06 ║  -│ -:--:-- ║ 0:00:06 ║     0║     0║     0║ 84.94.39.133; Donskoy; Haifa, Israel; Vladimir-Avshalom Donskoy
+║√ 2:5020/3452    √║  -│ -:--:-- ║  5│ 0:00:05 ║ 0:00:05 ║     0║ 83.9K║ 20.9K║ 89.222.205.44; fido.babon.ru; Panzer station II; Moscow, Russia; Andrey Oreshin
+║√ 2:5020/4096    √║  -│ -:--:-- ║  6│ 0:00:06 ║ 0:00:06 ║     0║ 89.9K║ 22.4K║ 37.228.88.201; fido.pochek.net; 4K_System; Moscow, Russia; Kirill Rudnev
+║√ 2:5020/4441    √║ 18│ 0:00:18 ║ 32│ 0:00:32 ║ 0:00:50 ║879.5K║ 86.9K║ 74.3K║ 62.76.153.100; fido.ym-com.net; Dread's Citadel; Moscow; Yuri Myakotin
+║√ 2:5020/5452    √║  2│ 0:00:02 ║110│ 0:01:50 ║ 0:01:52 ║   582║ 98.4K║ 49.4K║ 192.168.50.218; New_World; Moscow, USSR; Alex Barinov
+║√ 2:5020/9696    √║  -│ -:--:-- ║  4│ 0:00:06 ║ 0:00:06 ║     0║146.8K║ 24.4K║ 77.37.200.7; skovpen.org; SDS; Moscow, Russia; Alexander N. Skovpen
+║√ 2:5020/12000   √║  -│ -:--:-- ║  9│ 0:01:45 ║ 0:01:45 ║     0║559.0K║  7.4K║ 37.230.141.55; fluid.fidoman.ru; OpenWRT/Netgear WNDR3700v2; Vidnoe www.fidoman.ru; Sergey Dorofeev <sergey@fidoman.ru>
+║√ 2:5022/0       √║  2│ 0:00:02 ║  -│ -:--:-- ║ 0:00:02 ║     0║     0║     0║ 212.12.27.148; Peak Power; Tula, Russia; Roman Trunov
+║√ 2:5022/2       √║  -│ -:--:-- ║  3│ 0:00:03 ║ 0:00:03 ║     0║ 55.1K║ 18.3K║ 212.12.27.148; peakpower.keenetic.name; Peak Power; Tula, Russia; Roman Trunov
+║√ 2:5023/24      √║  1│ 0:00:01 ║ 20│ 0:01:38 ║ 0:01:39 ║ 10.8K║  7.2M║ 75.5K║ 109.225.40.21; wfido.ru; Hobbit Station; Kaluga, Russia; Dmitri Kamenski
+║√ 2:5030/49      √║ 12│ 0:00:12 ║  5│ 0:00:05 ║ 0:00:17 ║  7.4K║ 83.8K║ 11.4K║ 2a07:8dc0:19:0:a:40ff:fe9e:fba1; space station; Djibouti; Sergey Myasoedov kaa@kaa.ru
+║√ 2:5030/115     √║ 20│ 0:00:20 ║  1│ 0:00:01 ║ 0:00:21 ║     0║  1.3K║  1.3K║ 91.151.190.34; EdgeCity; St.Petersburg, Russia; Andrey Podkolzin & Dmitriy Yermakov
+║√ 2:5030/731     √║  -│ -:--:-- ║  2│ 0:00:10 ║ 0:00:10 ║     0║  5.1K║   527║ 217.71.231.2; f731.s0t.ru; s0t.ru, s0t@s0t.ru, t.me/s0tru; Peterhof, St.Petersburg, Russia; Alexey Antonyuk
+║√ 2:5030/1081    √║ 11│ 0:00:11 ║ 15│ 0:00:15 ║ 0:00:26 ║     0║155.6K║ 11.9K║ 194.87.101.36; f1081.n5030.ru; Crow's_nest; SPb, Russia; Anton Ryzhkov
+║√ 2:5030/1115    √║  -│ -:--:-- ║  3│ 0:00:03 ║ 0:00:03 ║     0║ 82.5K║ 41.2K║ 91.151.190.35; f1115.spb.ru; EdgeCity II; St.Petersburg, Russia; Dmitriy Yermakov
+║  2:5030/1474    √║  -│ -:--:-- ║ 46│ 0:00:46 ║ 0:00:46 ║     0║     0║     0║ 37.143.30.214; ts.fido.spb.ru; Thunder_Station; St.Petersburg--Russia; Evgeny_Mikheev
+║√ 2:5031/71      √║  -│ -:--:-- ║  4│ 0:00:04 ║ 0:00:04 ║     0║ 83.2K║ 41.6K║ 188.134.86.93; guardcrew.zori.ru; other2ide; Murmansk--Russia; Roman_V._Stepanyants
+║√ 2:5034/13      √║  -│ -:--:-- ║ 25│ 0:00:25 ║ 0:00:25 ║     0║711.8K║ 41.8K║ 185.180.199.121; fido.net-admins.ru; -= Last Station =-; Moscow, Russia; Vladimir Bobarykin
+║√ 2:5037/0       √║  3│ 0:00:03 ║  -│ -:--:-- ║ 0:00:03 ║     0║     0║     0║ 185.40.78.68; Master Inc Station; Belgorod, Russia; Alek Mochaloff
+║√ 2:5037/28      √║  -│ -:--:-- ║  5│ 0:00:05 ║ 0:00:05 ║     0║ 84.7K║ 28.2K║ 185.40.78.68; fido.alekzone.su; Master Inc Station; Belgorod, Russia; Alek Mochaloff
+║√ 2:5049/6       √║  2│ 0:00:02 ║101│ 0:02:39 ║ 0:02:41 ║     0║ 82.5K║ 82.5K║ 95.216.141.92; NT; Kazan-Russia; Niaz_Tavabilov
+║√ 2:5051/44      √║  2│ 0:00:02 ║ 23│ 0:00:23 ║ 0:00:25 ║     0║733.0K║ 56.3K║ 5.188.163.102; fido.pdp11.ru; Digital; Simbirsk--Russia; Vladimir_Isakov
+║√ 2:5053/58      √║  -│ -:--:-- ║  5│ 0:00:05 ║ 0:00:05 ║     0║  6.0K║  1.1K║ 2a03:1ac0:6dc3:1ccf:f1d0:2:5053:58; fido.kruglikov.info; Around Family Node; Saratov, Russia; Alexander Kruglikov
+║√ 2:5055/73      √║  -│ -:--:-- ║  6│ 0:00:06 ║ 0:00:06 ║     0║  1.3M║333.2K║ 31.128.158.215; node73.daemony.ru; Last Day station; Volgograd, Russia; Denis Lyzhenko
+║√ 2:5057/19      √║  1│ 0:00:01 ║  5│ 0:00:05 ║ 0:00:06 ║     0║ 89.0K║ 17.8K║ 2a03:1ac0:5571:3a38:f1d0:2:5057:19; fido.fligel.su; Pioneer`s Palace; Samara, Russia; Max Vasilyev
+║√ 2:5058/104     √║  -│ -:--:-- ║  3│ 0:00:03 ║ 0:00:03 ║     0║ 83.2K║ 41.6K║ 91.199.147.13; math.ydns.eu; Math; Orsk, Russia; Ewgenij Matuhin
+║√ 2:5060/90      √║  5│ 0:00:05 ║  4│ 0:00:04 ║ 0:00:09 ║     0║ 83.9K║ 27.9K║ 2a0e:8086:3a:1::8; Sirius; Taganrog, Russia; Andrey Kharchenko
+║√ 2:5061/15      √║  1│ 0:00:01 ║  3│ 0:00:03 ║ 0:00:04 ║     0║ 83.2K║ 41.6K║ 2a01:6e60:10:17a6::1; f15.n5061.z2.binkp.net; Cops' Station; Rostov-on-Don, Russia; Eugene Gladchenko
+║  2:5063/9999     ║  2│ 0:00:02 ║  -│ -:--:-- ║ 0:00:02 ║     0║     0║     0║ 94.232.46.58; KOT'S BBS; Kirov, Russia; Damir Askerkhanov
+║√ 2:5066/18      √║  -│ -:--:-- ║  6│ 0:00:06 ║ 0:00:06 ║     0║ 84.4K║ 21.1K║ 62.109.5.251; ftn.mrdl.ru; The JJMs HardWork BBS; Cheboxary, Russia; Yuriy (JJM) Haritonov
+║√ 2:5075/35      √║ 10│ 0:00:45 ║  4│ 0:00:08 ║ 0:00:53 ║     0║ 83.9K║ 10.4K║ 2a03:80c0:1:f:f1d0:2:5075:35; FireFox Station; Togliatti, Russia; Eugene Subbotin
+║√ 2:5075/128     √║  -│ -:--:-- ║ 11│ 0:00:11 ║ 0:00:11 ║     0║107.8K║ 11.9K║ 2a03:e2c0:12a2:0:f1d0:2:5075:128; fido.dewy.ru; Dewy News; Togliatti, Russia; Eugene Subbotin
+║√ 2:5080/102     √║  1│ 0:00:01 ║  -│ -:--:-- ║ 0:00:01 ║     0║     0║     0║ 212.220.212.44; Grumbler server; Ekaterinburg, Russia; Stas Degteff
+║√ 2:5083/444     √║  4│ 0:00:20 ║  -│ -:--:-- ║ 0:00:20 ║   492║     0║    98║ 2604:a880:400:d0::27a4:9001; Pupkin Labs; Alma-Ata, Kazakhstan; Peter Khanin
+║√ 2:5090/138     √║  1│ 0:00:31 ║138│ 0:02:18 ║ 0:02:49 ║     0║     0║     0║ 91.194.13.3; f138.n5090.krnet.ru; SkyStation; Krasnoyarsk--Russia; Maksim_Medvedev
+║√ 2:5095/20      √║  9│ 0:00:09 ║  3│ 0:00:03 ║ 0:00:12 ║     0║ 83.2K║ 41.6K║ 195.149.104.18; Stabilis Systems, Inc.; Moscow, Russia; Sergey V. Efimoff
+║√ 2:550/278      √║  -│ -:--:-- ║  8│ 0:00:42 ║ 0:00:42 ║     0║466.7K║ 11.3K║ 2a04:5200:fff7::59; f278.n550.unixoid.su; XPGE; Moscow, Russia; Vladislav Muschinskikh
+║√ 2:6035/3       √║ 13│ 0:00:13 ║  8│ 0:00:08 ║ 0:00:21 ║     0║ 88.9K║ 14.8K║ 46.22.251.138; Esquire Station; Zheleznogorsk, Russia; Vladimir Fyodorov
+║√ 2:6090/1       √║  2│ 0:00:02 ║  4│ 0:00:04 ║ 0:00:06 ║     0║ 83.1K║ 27.7K║ 109.196.218.218; fido.mic6090.pp.ru; 6090Net; Krasnoyarsk-26, Russia; Michael Vorobyov
+║  Unresolved      ║  2│ 0:00:11 ║  -│ -:--:-- ║ 0:00:11 ║     0║     0║     0║ FTN-address is unresolved due to handshake failure
+╚══════════════════╩═══╧═════════╩═══╧═════════╩═════════╩══════╩══════╩══════╝
+
+               ┌───────────────────────────────────────────────┐
+               │ ░░░▒▒▒▓▓▓███  Group  Statistics  ███▓▓▓▒▒▒░░░ │
+               └───────────────────────────────────────────────┘
+
+╔══════════════════╦═══════════════════════════╦═════════╦═════════════╦══════╗
+║                  ║      Sessions / Time      ║  Time   ║   Traffic   ║  CPS ║
+║      Group       ╠═════════════╦═════════════╣ online  ╠══════╦══════╣ bytes║
+║                  ║   Incoming  ║   Outgoing  ║ In+Out  ║ Rcvd ║ Sent ║ /sec ║
+╠══════════════════╬═══╤═════════╬═══╤═════════╬═════════╬══════╬══════╬══════╣
+║  All sessions    ║216│ 0:05:34 ║1024 0:35:17 ║ 0:40:51 ║  1.3M║ 21.3M║ 38.6K║
+║  Failed only     ║  3│ 0:00:42 ║576│ 0:23:41 ║ 0:24:23 ║     0║     0║     0║
+╚══════════════════╩═══╧═════════╩═══╧═════════╩═════════╩══════╩══════╩══════╝
 
 ┌──────────────────────────┬───────────────────────┬──────────────────────────┐
-│ Total Received :  213.3M │ Total Ses In  :  3311 │ Time In      :   1:12:59 │
-│ Total Sent     :   2348M │ Total Ses Out :  7963 │ Time Out     :   4:57:59 │
-│ Total Traffic  :   2562M │ Total Sessions: 11274 │ Time Online  :   6:10:58 │
+│ Total Received :    1.3M │ Total Ses In  :   216 │ Time In      :   0:05:34 │
+│ Total Sent     :   21.3M │ Total Ses Out :  1024 │ Time Out     :   0:35:17 │
+│ Total Traffic  :   22.7M │ Total Sessions:  1240 │ Time Online  :   0:40:51 │
 ├──────────────────────────┼───────────────────────┼──────────────────────────┤
-│ Protected Rcvd :  213.3M │ Prot Ses In   :  3307 │ Protected In :   1:12:53 │
-│ Protected Sent :   2348M │ Prot Ses Out  :  4654 │ Protected Out:   3:56:40 │
-│ Protected Total:   2562M │ Prot Ses Total:  7961 │ Protected Tot:   5:09:33 │
+│ Protected Rcvd :    1.3M │ Prot Ses In   :   212 │ Protected In :   0:05:21 │
+│ Protected Sent :   21.3M │ Prot Ses Out  :   452 │ Protected Out:   0:13:36 │
+│ Protected Total:   22.7M │ Prot Ses Total:   664 │ Protected Tot:   0:18:57 │
 ├──────────────────────────┼───────────────────────┼──────────────────────────┤
-│ UnProt Received:       0 │ UnProt Ses In :     4 │ UnProt In    :   0:00:06 │
-│ UnProt Sent    :       0 │ UnProt Ses Out:  3309 │ UnProt Out   :   1:01:19 │
-│ UnProt Total   :       0 │ UnProt Ses Tot:  3313 │ UnProt Total :   1:01:25 │
+│ UnProt Received:       0 │ UnProt Ses In :     4 │ UnProt In    :   0:00:13 │
+│ UnProt Sent    :       0 │ UnProt Ses Out:   572 │ UnProt Out   :   0:21:41 │
+│ UnProt Total   :       0 │ UnProt Ses Tot:   576 │ UnProt Total :   0:21:54 │
 └──────────────────────────┴───────────────────────┴──────────────────────────┘
+  K is KiB (1024 bytes), M is MiB (1048576 bytes), G is GiB (1073741824 bytes)

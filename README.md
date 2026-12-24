@@ -19,7 +19,7 @@ This software is intended for use in the FidoNet computer network and other FTN-
 Supported:<br>[Binkd](https://github.com/shadowlmd/binkd), [qico 0.60.2+](https://github.com/glasslike/qico), T-Mail, Argus,
 Internet Rex, FrontDoor, Bink/+, FhMail,<br>BinkleyTerm-XE, The Brake!, KittenMail, DVMmail, XMail32, BasicMail<br>
 and any other FTN-mailers using the T-Hist or T-Mail binary log formats<br><br>
-Version 1.9.0<br><br>
+Version 1.10.0<br><br>
 Linux (x86_64, i686, arm64) and Windows (Win64, Win32) executables
 
 ---
@@ -72,12 +72,15 @@ Linux executables with static libraries are compressed by [UPX 5.2.1](https://up
 The documentation catalog contains:
 
 - files [T-HIST-ru.md](./doc/T-HIST-ru.md) and [T-HIST-ru.html](./doc/T-HIST-ru.html) with a description of `T-Hist` and related utilities (so far only in Russian);
-- sample configuration file [t-hist.ctl](./doc/t-hist.ctl) with detailed description of parameters (so far only in Russian);
+- sample configuration file [t-hist.ctl](./doc/t-hist.ctl) with detailed description of parameters in English;
+- sample configuration file [t-hist-ru.ctl](./doc/t-hist-ru.ctl) with detailed description of parameters in Russian;
 - files [FORMATS.md](./doc/FORMATS.md) and [FORMATS-ru.md](./doc/FORMATS-ru.md) with a description of binary log formats, including several versions
   of the native `T-Hist` format (in English and in Russian);
 - old documentation file [t-hist-old.txt](./doc/t-hist-old.txt) from version `0.30.alpha7` (in Russian) for reference.
 
 Text files are UTF-8 encoded.
+
+All utilities are free software distributed under the MIT license.
 
 ## Content of generated statistics
 

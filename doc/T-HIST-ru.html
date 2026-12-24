@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>T-Hist 1.9.0 – History utility for FTN mailers</title>
+  <title>T-Hist 1.10.0 – History utility for FTN mailers</title>
   <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -138,7 +138,7 @@ vertical-align: middle;
 </head>
 <body>
 <header id="title-block-header">
-<h1 class="title">T-Hist 1.9.0 – History utility for FTN mailers</h1>
+<h1 class="title">T-Hist 1.10.0 – History utility for FTN mailers</h1>
 </header>
 <hr />
 <div align="center">
@@ -151,7 +151,7 @@ utility for FTN mailers</h1>
 Argus, Internet Rex, FrontDoor, Bink/+, FhMail,<br>BinkleyTerm-XE, The
 Brake!, KittenMail, DVMmail, XMail32, BasicMail<br> and any other
 FTN-mailers using the T-Hist or T-Mail binary log formats<br><br>
-Version 1.9.0<br><br> Linux (x86_64, i686, arm64) and Windows (Win64,
+Version 1.10.0<br><br> Linux (x86_64, i686, arm64) and Windows (Win64,
 Win32) executables</p>
 </div>
 
@@ -268,9 +268,11 @@ x86_64, i686 и arm64, скомпилированные со статическ�
 <p>Каталог с документацией содержит:</p>
 <ul>
 <li>файлы <a href="T-HIST-ru.md">T-HIST-ru.md</a> и <a href="T-HIST-ru.html">T-HIST-ru.html</a> с описанием <code>T-Hist</code>
-и сопутствующих утилит;</li>
+и сопутствующих утилит (на русском языке);</li>
 <li>пример конфигурационного файла <a href="t-hist.ctl">t-hist.ctl</a> с
-подробным описанием параметров;</li>
+подробным описанием параметров на английском языке;</li>
+<li>пример конфигурационного файла <a href="t-hist-ru.ctl">t-hist-ru.ctl</a> с подробным описанием параметров
+на русском языке;</li>
 <li>файлы <a href="FORMATS-ru.md">FORMATS-ru.md</a> и <a href="FORMATS.md">FORMATS.md</a> с описанием форматов бинарных логов,
 включая несколько версий собственного формата <code>T-Hist</code> (на
 русском и английском языках);</li>
@@ -278,6 +280,8 @@ x86_64, i686 и arm64, скомпилированные со статическ�
 от версии <code>0.30.alpha7</code>, приведённый в справочных целях.</li>
 </ul>
 <p>Кодировка текстовых файлов UTF-8.</p>
+<p>Все утилиты являются свободным программным обеспечением,
+распространяемым под лицензией MIT.</p>
 <h2 id="виды-генерируемой-статистики">Виды генерируемой статистики</h2>
 <p>Результатом работы <code>T-Hist</code> являются три текстовых
 файла:</p>
@@ -671,8 +675,10 @@ SessionStat, ShowValue, SwapInOut, Time, TimeShift, WideScreen</code></pre>
 <p>Параметры <code>BrakeSesStat</code> и <code>SupportNewFormat</code>,
 использовавшиеся в старых версиях, считаются устаревшим и игнорируются
 при чтении конфигурационного файла.</p>
-<p>Подробное описание всех параметров приведено в примере
-конфигурационного файла <a href="t-hist.ctl">t-hist.ctl</a>.</p>
+<p>Подробное описание всех параметров приведено в примерах
+конфигурационного файла <a href="t-hist.ctl">t-hist.ctl</a> (на
+английском языке) и <a href="t-hist-ru.ctl">t-hist-ru.ctl</a> (на
+русском языке).</p>
 <p>Параметры <code>History</code> и <code>Name</code> можно использовать
 только в секциях <code>[LINE]</code>. Параметры
 <code>AdvancedCPS</code>, <code>BinkdAborted</code>,

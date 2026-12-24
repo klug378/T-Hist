@@ -1,177 +1,183 @@
 ###############################################################################
 #                                                                             #
-#                    Пример конфигурационного файла T-Hist                    #
+#                      T-Hist configuration file sample                       #
 #                                                                             #
 ###############################################################################
 ;
-; Все параметры и их значения регистронезависимые за исключением имён файлов
-; в Linux.
+; Parameter names and their values are case-insensitive, with the exception of
+; file names in Linux.
 ;
-; Апострофы в описаниях параметров не являются элементами параметров или их
-; значений, а используются только для улучшения читаемости текста.
+; Apostrophes in parameter descriptions are not elements of parameters or their
+; values, but are used only to improve the readability.
 ;
-; Комментарии могут начинаться с символов '#' и ';'.
+; Comments can start with '#' and ';'.
 ;
 ; -----------------------------------------------------------------------------
 ;
-; Конфигурационный файл T-Hist состоит из секций [COMMON] и [LINE].
-; В секции [COMMON] задаются параметры, общие для всех обрабатываемых логов.
-; В секции [LINE] задаётся конкретный бинарный лог и параметры, относящиеся
-; только к этому логу.
+; Configuration file consists of sections [COMMON] and [LINE].
+; The [COMMON] section contains parameters common to all binary logs.
+; The [LINE] section specifies the one binary log and parameters related only
+; to this log.
 ;
-; Директивы [LINE] и [COMMON] могут присутствовать в конфигурационном файле
-; многократно. Каждая новая директива [LINE] начинает описание нового лога;
-; каждая новая директива [COMMON] продолжает описание общих параметров.
+; The [LINE] and [COMMON] directives can be set multiple times. Each new [LINE]
+; directive specifies a new binary log. Each new [COMMON] directive continues
+; the specifying of the common parameters.
 ;
-; Параметры 'History' и 'Name' можно использовать только в секции [LINE].
-; Параметры 'AdvancedCPS', 'BinkdAborted', 'BusyHist', 'CutHistory',
-; 'SwapInOut' и 'TimeShift' можно использовать как в секции [LINE], так и
-; в [COMMON].
-; Все остальные параметры можно использовать только в секции [COMMON].
+; The 'History' and 'Name' parameters can be specified in the [LINE] section
+; only. 
+; The 'AdvancedCPS', 'BinkdAborted', 'BusyHist', 'CutHistory', 'SwapInOut' and
+; 'TimeShift' parameters can be specified in both the [LINE] and [COMMON]
+; sections.
+; All other parameters can be specified in the [COMMON] section only.
 ;
-; Если параметр может использоваться и в секции [COMMON], и в секции [LINE],
-; то значение этого параметра, заданное в секции [COMMON], применяется к тем
-; бинарным логам, для которых этот параметр не был задан в секции [LINE].
+; If a parameter can be specified in both the [COMMON] and [LINE] sections,
+; then the value of this parameter specified in the [COMMON] section applies
+; to those binary logs for which this parameter was not specified in the [LINE]
+; section.
 ;
 
 ###############################################################################
 
-[COMMON]     ; Начало секции с общими для всех обрабатываемых логов параметрами
+[COMMON]     ; Start of the section with parameters common to all binary logs
 
 ; -----------------------------------------------------------------------------
 
 ; Output t-hist.out
 ;
-; Имя выходного файла с графиком и гистограммами загрузки FTN-системы.
-; Параметру соответствует опция командной строки '-o'.
+; Name of the output file with graph and histograms of FTN-system loading.
+; The parameter corresponds to the '-o' command-line option.
 ;
-; Значение по умолчанию: 't-hist.out'.
+; Default value: 't-hist.out'.
 ;
-; В имени файла можно использовать спецификаторы форматов, вместо которых при
-; создании файла будут подставлены значения, получаемые из текущей даты и 
-; текущего времени. Допустимые спецификаторы и их значения:
+; You can use format specifiers to substitute current date and time fields in
+; the file name. Most format specifiers are matched to the strftime() function
+; specifiers. Allowed specifiers and their values are:
 ;
-;   %Y - год в четырехзначном формате (например, 2026);
-;   %y - год в двузначном формате без века (от 00 до 99);
-;   %m - номер месяца в виде десятичного числа от 01 до 12;
-;   %d - день месяца в виде десятичного числа от 01 до 31;
-;   %F - эквивалентно '%Y-%m-%d';
-;   %f - то же, что '%F', но год, месяц и день берутся не из текущей даты,
+;   %Y – year as a four-digit number (e.g. 2026);
+;   %y – year as a number without a century (00 to 99);
+;   %m – month as a decimal number (range 01 to 12);
+;   %d – day of the month as a decimal number (range 01 to 31);
+;   %F - equivalent to %Y-%m-%d, that is, the year, month and day of the
+;        current date, separated by hyphens;
+;   %f - like %F, but the year, month and day are taken from the value of the
+;        'Date' parameter or the '-d' command-line option;
 ;        а из значения параметра 'Date' или опции командной строки '-d';
-;   %j - день года в виде десятичного числа от 001 до 366;
-;   %w - день недели в виде десятичного числа от 0 до 6,
-;        где 0 - это воскресенье, 1 - понедельник, 6 - суббота;
-;   %u - день недели в виде десятичного числа от 1 до 7,
-;        где 1 - это понедельник, 7 - воскресенье;
-;   %H - час в 24-часовом формате от 00 до 23;
-;   %M - минуты в виде десятичного числа от 00 до 59;
-;   %S - секунды в виде десятичного числа от 00 до 59;
-;   %% - символ '%'.
+;   %j – day of the year as a decimal number (range 001 to 366);
+;   %w – day of the week as a decimal, range 0 to 6, Sunday being 0;
+;   %u – day of the week as a decimal, range 1 to 7, Monday being 1,
+;        Sunday being 7;
+;   %H – hour as a decimal number using a 24-hour clock (range 00 to 23);
+;   %M – minute as a decimal number (range 00 to 59);
+;   %S – second as a decimal number (range 00 to 60).
+;   %% - '%' character.
 ;
-; Например,
+; For example, if you specify
 ;
 ;   'Output /home/user/fido/t-hist-%Y-%m-%d.out'
 ;
-; создаст 14 октября 2026 года файл /home/user/fido/t-hist-2026-10-14.out
+; the file '/home/user/fido/t-hist-2026-10-15.out' will be created
+; on October 15, 2026.
 ;
-; Если перед именем файла поставить символ '+', то создаваемая статистика
-; будет добавляться в конец файла, если он уже существует.
-;
-; Например
+; If you precede the file name with a '+' character, the generated statistics
+; will be appended to the end of the file if it already exists. For example:
 ;
 ;   'Output +/home/user/fido/t-hist.out'
 ;
-; Если файл с графиком и гистограммами не нужен, то в качестве имени файла
-; можно в Linux использовать '/dev/null', а в Windows - 'nul'.
+; If you do not need a file with graphs and histograms, then you can use
+; '/dev/null' as the file name in Linux and 'nul' in Windows.
 ;
-; Параметр 'Output' можно использовать только в секции [COMMON].
+; The 'Output' parameter can be specified in the [COMMON] section only.
 ; -----------------------------------------------------------------------------
 
 ; LinkStat t-hist.lnk
 ;
-; Имя выходного файла с таблицей статистики по линкам.
-; Параметру соответствует опция командной строки '-l'.
+; Name of the output file with link statistics.
+; The parameter corresponds to the '-l' command-line option.
 ;
-; Значение по умолчанию: 't-hist.lnk'.
+; Default value: 't-hist.lnk'.
 ;
-; Правила задания имени файла точно такие же, как у параметра 'Output'.
+; The rules for specifying the link statistics file name are exactly the
+; same as for the 'Output' parameter.
 ;
-; Параметр 'LinkStat' можно использовать только в секции [COMMON].
+; The 'LinkStat' parameter can be specified in the [COMMON] section only.
 ; -----------------------------------------------------------------------------
 
 ; SessionStat t-hist.ses
 ;
-; Имя выходного файла с таблицей сессий.
-; Параметру соответствует опция командной строки '-s'.
+; Name of the output file with session statistics.
+; The parameter corresponds to the '-s' command-line option.
 ;
-; Значение по умолчанию: 't-hist.ses'.
+; Default value: 't-hist.ses'.
 ;
-; Правила задания имени файла точно такие же, как у параметра 'Output'.
+; The rules for specifying the session statistics file name are exactly the
+; same as for the 'Output' parameter.
 ;
-; Параметр 'SessionStat' можно использовать только в секции [COMMON].
+; The 'SessionStat' parameter can be specified in the [COMMON] section only.
 ; -----------------------------------------------------------------------------
 
 ; Date 15.10.2026
 ;
-; Дата, для которой будет создана статистика.
-; Параметру соответствует опция командной строки '-d'.
+; Generate statistics for specified date.
+; The parameter corresponds to the '-d' command-line option.
 ;
-; Значение по умолчанию: текущая дата
+; Default value: current date.
 ;
-; Дата задается в формате 'DD.MM.YYYY', где DD - день, MM - месяц, YYYY - год.
-; Каждый из элементов даты может быть задан как в абсолютном значении
-; (положительные числа), так и в относительном (отрицательные числа).
+; The date is specified in the format 'DD.MM.YYYY', where DD is the day,
+; MM is the month, and YYYY is the year.
+; Each of the date elements can be specified both in absolute value
+; (positive numbers) and in relative value (negative numbers).
 ;
-; Положительные числа означают день, месяц или год календарной даты.
-; Отрицательные числа означают смещение в прошлое относительно текущего дня,
-; месяца или года соответственно.
+; Positive numbers mean the day, month or year of a calendar date.
+; Negative numbers mean a shift to the past relative to the current day,
+; month or year, respectively.
 ;
-; Если значение элемента даты пропущено или равно 0, то используется значение
-; текущего дня, месяца или года.
+; If the date element is missing or equal to 0, the current day, month,
+; or year is used.
 ;
-; Если номер дня больше, чем количество дней в заданном месяце, то номер дня
-; становится равным номеру последнего дня в этом месяца, и в stderr выводится
-; предупреждающее сообщение.
+; If the day number is greater than the number of days in a given month,
+; the day number adjusts on the last last day in that month and a warning
+; message is printed to stderr.
 ;
-; Примеры:
+; Examples:
 ;
-;   Date 15.10.2026     ; 15 октября 2026 года
-;   Date 1.6            ; 1 июня текущего года
-;   Date 7..2026        ; 7 число текущего месяца 2026 года
-;   Date 25             ; 25 число текущего месяца и текущего года
-;   Date 1.-1           ; первое число предыдущего месяца
-;   Date 31.-1          ; последнее число предыдущего месяца
-;   Date 40.-1          ; последнее число предыдущего месяца
-;                       ; (автоматическая корректировка)
-;   Date 20.-2          ; 20 число предпредыдущего месяца
-;   Date 0.0.0          ; текущая дата
-;   Date ..             ; текущая дата
-;   Date 0              ; текущая дата
-;   Date                ; текущая дата
-;   Date -1             ; предыдущая дата ("вчера")
-;   Date -2             ; предпредыщущая дата ("позавчера")
-;   Date -100           ; за 100 дней до текущей даты
+;   Date 15.10.2026     ; October 15, 2026.
+;   Date 1.6            ; June 1 of the current year
+;   Date 7..2026        ; 7th day of the current month 2026
+;   Date 25             ; 25th day of current month and current year
+;   Date 1.-1           ; first of previous month
+;   Date 31.-1          ; last day of previous month
+;   Date 40.-1          ; last day of previous month
+;                       ; (automatic adjustment)
+;   Date 20.-2          ; 20th day of the month before last
+;   Date 0.0.0          ; current date
+;   Date ..             ; current date
+;   Date 0              ; current date
+;   Date                ; current date
+;   Date -1             ; yesterday
+;   Date -2             ; day before yesterday
+;   Date -100           ; 100 days before today
 ;
-; Параметр 'Date' можно использовать только в секции [COMMON].
+; The 'Date' parameter can be specified in the [COMMON] section only.
 ; -----------------------------------------------------------------------------
 
 ; Time 0-8
 ;
-; Интервал времени (не более 24 часов), для которого будет создаваться
-; статистика. Параметру соответствует опция командной строки '-t'.
+; Time interval (24 hours maximum) for which statistics will be generated.
+; The parameter corresponds to the '-t' command-line option.
 ;
-; Значение по умолчанию: '00:00:00-23:59:59'.
+; Default value: '00:00:00-23:59:59'.
 ;
-; Интервал времени указывается в виде 'hh:mm:ss-HH:MM:SS', где
-; hh:mm:ss - время начала статистики, HH:MM:SS - время завершения статистики.
-; Между ними ставится дефис '-' (можно с пробелами: ' - ').
+; The time interval is specified as 'hh:mm:ss-HH:MM:SS', where
+;   hh:mm:ss is the start time of the statistics,
+;   HH:MM:SS is the end time of the statistics.
+; A hyphen '-' is placed between them (spaces are allowed: ' - ').
 ;
-; Если время начала больше либо равно времени завершения, то временной интервал
-; будет начинаться со времени hh:mm:ss предшествующих суток и заканчиваться
-; временем HH:MM:SS суток, для которых строится статистика.
+; If the start time is greater than or equal to the end time, then the time
+; interval will start with the time hh:mm:ss of the previous day and end with
+; the time HH:MM:SS of the day for which statistics are generated.
 ;
-; Значения часов, минут и секунд можно опускать. В это случае будет подставлено
-; значение '0'. Например,
+; The values of hours, minutes and seconds can be omitted. In this case,
+; the value '0' will be substituted. Examples:
 ;
 ;   Time 0:30-7:30  ; 0:30:00 -  7:30:00
 ;   Time 0-8        ; 0:00:00 -  8:00:00
@@ -180,512 +186,521 @@
 ;   Time 1-         ; 1:00:00 - 23:59:59
 ;   Time -          ; 0:00:00 - 23:59:59
 ;   Time            ; 0:00:00 - 23:59:59
-;   Time 23:30-7:30 ; с 23:30:00 даты, предшествующей дате статистики,
-;                   ; до 7:30:00 даты статистики
-;   Time 22-22      ; с  22:00:00 даты, предшествующей дате статистики,
-;                   ; до 22:00:00 даты статистики
+;   Time 23:30-7:30 ; from 23:30:00 of the date preceding the date of
+;                   ; statistics, until  7:30:00 statistics date
+;   Time 22-22      ; from 22:00:00 of the date preceding the date of
+;                   ; statistics, until 22:00:00 statistics date
 ;   Time 0-0        ; 0:00:00 - 23:59:59
 ;   Time 0-24       ; 0:00:00 - 23:59:59
 ;
-; Замечание 1. Длина графика загрузки и диапазон отрезка времени для гистограмм
-; определяется с точностью до целого часа: время начала округляется вниз до
-; начала часа, времени окончания - вверх до начала следующего часа.
-; Например, для интервала 'Time 0:30-7:30' ось времени графика и гистограмм
-; будет иметь интервал от 0 до 8 часов.
+; Note 1. The length of the load graph and the range of the time interval for
+; histograms are rounded to the nearest hour: the start time is round down to
+; the beginning of the hour, the end time is round up to the beginning of the
+; next hour. For example, for 'Time 0:30-7:30', the time axis of the graph
+; and histograms will be from 0 to 8 hours.
 ;
-; Замечание 2. Интервал на оси времени графика и гистограмм может превышать
-; длину временного интервала, заданного параметром Time. Длина графика в часах
-; может быть только: 1, 2, 3, 4, 6, 8, 12, 16 или 24 часа (делители числа 48).
-; Если длина интервала, заданного параметром Time, не совпадает ни с одним из
-; эти чисел, то длина интервал оси времени графика и гистограмм будет ближайшим
-; допустимым числом, не меньшим, чем заданный интервал.
+; Note 2. The interval on the graph and histogram time axis can exceed the
+; duration of the time interval specified by the 'Time' parameter. The duration
+; of the graph in hours can only be: 1, 2, 3, 4, 6, 8, 12, 16 or 24 hours
+; (divisors of the number 48). If the duration of the interval specified by the
+; 'Time' parameter does not match any of these numbers, then the duration of
+; the interval of the graph and histogram time axis will be the nearest allowed
+; number that is not less than the specified interval.
 ;
-; Параметр 'Time' можно использовать только в секции [COMMON].
+; The 'Time' parameter can be specified in the [COMMON] section only.
 ; -----------------------------------------------------------------------------
 
 ; TimeShift 0
 ;
-; Сдвиг времени начала сессий, прочитанных из бинарного лога, на заданное число
-; часов вперёд или назад. Параметру соответствует опция командной строки '-z'.
+; Shift the start time of sessions read from the binary log by a given number
+; of hours forward or backward.
+; The parameter corresponds to the '-z' command-line option.
 ;
-; Значение по умолчанию: 0
+; Default value: 0
 ;
-; Параметр позволяет скорректировать время начала сессий, если статистика
-; оказывается смещена относительно реальных временных интервалов.
+; The parameter allows you to adjust the start time of sessions if the
+; statistics are shifted relative to real time intervals.
 ;
-; Допустимые значения параметра:
+; Allowed values:
 ;
-;   TimeShift <N>   ; сдвинуть время начала каждой сессии на N часов
-;                   ; (N - целое число, которое может быть отрицательным)
-;   TimeShift Auto  ; сдвинуть время начала каждой сессии на величину смещения
-;                   ; локального времени от UTC в момент данной сессии
-;   TimeShift       ; то же, что 'TimeShift Auto'
+;   TimeShift <N>   ; shift the start time of each session by N hours
+;                   ; (N can be negative)
+;   TimeShift Auto  ; shift the start time of each session by the difference
+;                   ; between local time and UTC which was at the time of the
+;                   ; session
+;   TimeShift       ; the same as 'TimeShift Auto'
 ;
-; Используйте 'TimeShift Auto' или просто 'TimeShift', если мейлер записывает
-; в бинарный лог отметки времени по UTC. (Таким мейлером, например, является
-; qico 0.60.2+.)
+; Use the 'TimeShift Auto' or 'TimeShift' without value, if the mailer writes
+; UTC timestamps. (Such a mailer, for example, is qico 0.60.2+.)
 ;
-; Замечание. Утилита DmpHist не принимает во внимание параметр 'TimeShift',
-; если он присутствует в конфигурационном файле, и выводит время начала сессий
-; в точности так, как оно записано в бинарном логе, без каких-либо
-; корректировок.
+; Note. The DmpHist utility does not take into account the 'TimeShift'
+; parameter if it is present in the configuration file. It prints the start
+; time of sessions exactly as it is stored in the binary log, without any
+; adjustments.
 ;
-; Параметр 'TimeShift' можно использовать как в секции [COMMON], так и
-; в секциях [LINE].
+; The 'TimeShift' parameter can be specified in both the [LINE] and [COMMON]
+; sections.
 ; -----------------------------------------------------------------------------
 
 ; WideScreen Yes
 ;
-; Параметр определяет, использовать ли режим широкого экрана, при котором
-; в статистике могут выводиться строки длинее 80 символов.
-; Параметру соответствует опция командной строки '-w'.
+; The parameter determines whether to use the wide-screen mode that allows
+; to print lines longer than 80 characters.
+; The parameter corresponds to the '-w' command-line option.
 ;
-; Значение по умолчанию: 'Yes'.
+; Default value: 'Yes'.
 ;
-; Если обрабатываемый бинарный лог содержит текстовую информацию о FTN-системах
-; или информацию о протоколах соединения (это бинарные логи мейлеров:
+; If the binary log contains text information about the FTN systems, or about
+; the protocol of connection, or diagnostic messages (such mailers are:
 ; qico 0.60.2+, Internet Rex, FrontDoor, Bink/+, FhMail, BinkleyTerm-XE,
-; KittenMail, The Brake!, некоторых мейлеров с логами в новом формате T-Mail,
-; а также бинарные логи собственного формата T-Hist), или если при задании
-; адресов в параметрах 'Addr' были указаны описания (параметр 'Addr' см. ниже),
-; то в режиме широкого экрана справа от графика загрузки и справа от таблиц со
-; статистикой будет выводиться прочитанная из бинарного лога текстовая
-; информация или указанные в параметрах 'Addr' описания адресов.
-; Если для адреса существует одновременно и текстовая информация из бинарного
-; лога и описание в параметре 'Addr', то приоритет имеет информация из лога.
+; KittenMail, The Brake!, some mailers with binary logs in the T-Mail new
+; format, and mailers using binary logs of the native 'T-Hist' format of all
+; versions), or if at least one of the parameters 'Addr' has a description,
+; the text information about FTN systems from binary log or from descriptions
+; in the 'Addr' parameters will be printed in the wide-screen mode to the right
+; of the load graph and to the right of the tables with statistics.
+; If both the text information from binary log and the description in the
+; 'Addr' parameter exist for the address, then the information from binary log
+; takes precedence.
 ;
-; Допустимые значения параметра: 
+; Allowed values:
 ;
-;   WideScreen Yes      ; включить режим широкого экрана без ограничения длины
-;                       ; выводимых строк
-;   WideScreen No       ; выключить режим широкого экрана, длина выводимых
-;                       ; строк будет не более 80 символов
-;   WideScreen <N>      ; (N - целое число) включить режим широкого экрана и
-;                       ; установить длину выводимых строк не более N символов
-;                       ; (если задать N < 80, то режим широкого экрана будет
-;                       ; выключен
-;   WideScreen          ; то же, что 'WideScreen Yes'
+;   WideScreen Yes      ; enable wide-screen mode with no limit of the length
+;                       ; of printed lines
+;   WideScreen No       ; disable wide-screen mode; the length of all printed
+;                       ; lines will not exceed 80 characters
+;   WideScreen <N>      ; enable wide-screen mode and set the length of printed
+;                       ; lines to no more than N characters (N is a positive
+;                       ; integer); if specify N < 80, wide-screen mode will
+;                       ; be disabled
+;   WideScreen          ; the same as 'WideScreen Yes'
 ;
-; Замечание. Бинарные логи Binkd не содержат текстовую информацию. Поэтому
-; если в парамерах 'Addr' не заданы описания адресов, то для логов Binkd
-; не будет разницы между включенным и выключенным режимом широкого экрана -
-; все выводимые строки в обоих случая будут иметь длину не более 80 символов.
+; Note. Not all mailers store additional information in binary logs.
+; For example, there is no such information in the binary logs of the Binkd
+; mailer. If you do not use descriptions in the 'Addr' parameters, then the
+; statistics for Binkd will be no more than 80 characters wide even in
+; wide-screen mode.
 ;
-; Параметр 'WideScreen' можно использовать только в секции [COMMON].
+; The 'WideScreen' parameter can be specified in the [COMMON] section only.
 ; -----------------------------------------------------------------------------
 
 ; Group Yes
 ;
-; Параметр определяет, выводить ли статистику для групп адресов и отображать
-; ли группы адресов на графике загрузки (о группах адресов читайте ниже в
-; описании параметра 'Addr').
-; Параметру соответствует опция командной строки '-g'.
+; The parameter determines whether to print statistics for address groups and
+; whether to print address groups on the load graph (see the 'Addr' parameter
+; below for address groups).
+; The parameter corresponds to the '-g' command-line option.
 ;
-; Значение по умолчанию: 'Yes'.
+; Default value: 'Yes'.
 ;
-; Допустимые значения:
+; Allowed values:
 ; 
-;   Group Yes           ; отображать группы на графике и в статистике линков
+;   Group Yes           ; print groups on the graph and in the link statistics
 ;                       ;
-;   Group No            ; не отображать группы на графике и в статистике линков
-;                       ;
-;   Group               ; то же, что 'Group Yes'
+;   Group No            ; do not print groups on the graph and in the link
+;                       ; statistics
+;   Group               ; the same as 'Group Yes'
 ;
-; Параметр 'Group' можно использовать только в секции [COMMON].
+; The 'Group' parameter can be specified in the [COMMON] section only.
 ; -----------------------------------------------------------------------------
 
 ; MiddLine Group
 ;
-; Параметр определяет, разделять ли строки на графике загрузки горизонтальной
-; линией. Параметру соответствует опция командной строки '-m'.
+; The parameter determines whether to split rows on the load graph with
+; horizontal lines. The parameter corresponds to the '-m' command-line option.
 ;
-; Значение по умолчанию: 'No'.
+; Default value: 'No'.
 ;
-; Допустимые значения: 
+; Allowed values:
 ;
-;   MiddLine Yes        ; разделять все строки графика
+;   MiddLine Yes        ; split all rows on the load graph with horizontal
+;                       ; lines
+;   MiddLine No         ; do not split rows
 ;                       ;
-;   MiddLine No         ; не разделять строки графика
-;                       ;
-;   MiddLine Group      ; разделять только те строки, которые принадлежат
-;                       ; разным группам адресов
+;   MiddLine Group      ; split only those rows that belong to different
+;                       ; address groups
 ;                       
-; Параметр 'MiddLine' можно использовать только в секции [COMMON].
+; The 'MiddLine' parameter can be specified in the [COMMON] section only.
 ; -----------------------------------------------------------------------------
 
 ; KeepAll Yes
 ;
-; Параметр определяет, отображать ли на графике и в статистике линков все
-; адреса и группы адресов, заданные параметрами 'Addr', или только те,
-; с которыми были сессии. Параметру соответствует опция командной строки '-k'.
+; The parameter determines whether to print on the load graph and in the link
+; statistics all addresses and address groups specified by the 'Addr'
+; parameters, or only those with which there were sessions.
+; The parameter corresponds to the '-k' command-line option.
 ;
-; Значение по умолчанию: 'No'.
+; Default value: 'No'.
 ;
-; Допустимые значения: 
+; Allowed values:
 ;
-;   KeepAll Yes         ; выводить на графике и в статистике линков все адреса
-;                       ; и группы адресов, даже если с ними не было ни одной
-;                       ; сессии
-;   KeepAll No          ; выводить на графике и в статистике линков только те
-;                       ; адреса и группы адесов, с которыми были сессии
-;                       ;
-;   KeepAll             ; то же, что 'KeepAll Yes'
+;   KeepAll Yes         ; print all addresses and address groups on the load
+;                       ; graph and in the link statistics, even if there were
+;                       ; no sessions with them
+;   KeepAll No          ; print on the load graph and in the link statistics
+;                       ; only those addresses and address groups with which
+;                       ; there were sessions
+;   KeepAll             ; the same as 'KeepAll Yes'
 ;
-; Параметр 'KeepAll' можно использовать только в секции [COMMON].
+; The 'KeepAll' parameter can be specified in the [COMMON] section only.
 ; -----------------------------------------------------------------------------
 
 ; ShowValue Ses
 ;
-; По умолчанию после каждой строки графика выводится число сессий и значения
-; полученного и переданного трафика. Параметр 'ShowValue' позволяет вместо
-; числа сессий выводить суммарное время сессий в минутах или средний CPS.
-; Параметру соответствует опция командной строки '-s'.
+; By default, after each line of the load graph, the number of sessions and the
+; values of sent and received traffic are printed.
+; полученного и переданного трафика. The 'ShowValue 'parameter allows to print
+; the summary session time in minutes or average CPS instead of the number of
+; sessions. The parameter corresponds to the '-s' command-line option.
 ;
-; Допустимые значения: 
+; Allowed values:
 ;
-;   ShowValue Ses       ; выводить число сессий
+;   ShowValue Ses       ; print number of sessions (default value)
 ;                       ;
-;   ShowValue CPS       ; выводить средний CPS
+;   ShowValue CPS       ; print average CPS
 ;                       ;
-;   ShowValue Time      ; выводить суммарное время сессий в минутах
+;   ShowValue Time      ; print the summary session time in minutes
 ;
-; Параметр 'ShowValue' можно использовать только в секции [COMMON].
+; The 'ShowValue' parameter can be specified in the [COMMON] section only.
 ; -----------------------------------------------------------------------------
 
 ; BusyHist TIOPU$
 ;
-; Параметр определяет, какие гистограммы будут выведены после графика загрузки.
-; Параметру соответствует опция командной строки '-b'.
+; The parameter determines which histograms will be printed after the load graph.
+; The parameter corresponds to the '-b' command-line option.
 ;
-; Значение по умолчанию: 'Yes' (выводить все гистограммы).
+; Default value: 'Yes' (print all histograms).
 ;
-; Допустимые значения: 
+; Allowed values:
 ;
-;   BusyHist Yes        ; выводить все гистограммы
+;   BusyHist Yes        ; print all histograms
 ;                       ;
-;   BusyHist No         ; не выводить ни одной гистограммы
+;   BusyHist No         ; do not print histograms
 ;                       ;
-;   BusyHist            ; то же, что 'BusyHist Yes'
+;   BusyHist            ; the same as 'BusyHist Yes'
 ;                       ;
-;   BusyHist <mask>     ; выводить гистограммы, заданные маской <mask>
-;                       ; маска - строка из следующих символов в любом порядке:
-;                       ;   T - гистограмма всех сессий (общая загрузка)
-;                       ;   I - гистограмма входящих сессий
-;                       ;   O - гистограмма исходящих сессий
-;                       ;   P - гистограмма сессий с паролем
-;                       ;   U - гистограмма сессий без пароля
-;                       ;   $ - не выводить пустые гистограммы
-;                       ; символы 'P' и 'U' учитываются только для мейлеров, 
-;                       ; отмечающих парольные сессии в бинарном логе
+;   BusyHist <mask>     ; print histograms specified by the <mask>;
+;                       ; the mask is a string contains the following characters
+;                       ; in any order:
+;                       ;   T - histogram of all sessions (total load)
+;                       ;   I - histogram of the incoming sessions
+;                       ;   O - histogram of the outgoing sessions
+;                       ;   P - histogram of the password protected sessions
+;                       ;   U - histogram of the unprotected sessions
+;                       ;   $ - do not print empty histograms
+;                       ; The 'P' and 'U' characters are considered only for
+;                       ; mailers that mark password protected sessions in the
+;                       ; binary logs
 ;
-; Замечание. Не все мейлеры сохраняют в бинарных логах отметки парольных
-; сессий. Для таких мейлеров гистограммы парольных и непарольных сессий
-; строиться не будут независимо от значения парамера 'BusyHist'.
+; Note. Not all mailers mark password protected sessions in the binary logs.
+; For mailers that do not mark password protected sessions, histograms of the
+; password protected and unprotected sessions will not be print regardless of
+; the value of the 'BusyHist' parameter.
 ;
-; Параметр 'BusyHist' можно использовать как в секции [COMMON], так и
-; в секциях [LINE].
+; The 'BusyHist' parameter can be specified in both the [LINE] and [COMMON]
+; sections.
 ; -----------------------------------------------------------------------------
 
 ; NoDrawEmpty Yes
 ;
-; Параметр определяет, отмечать ли на графике и учитывать ли при построении
-; гистограмм "пустые" сессии, то есть сессии с нулевым трафиком.
-; Старое название параметра: 'NoDrawZero'.
-; Параметру соответствует опция командной строки '-n'.
+; The parameter determines whether to mark on the load graph and take into
+; account in histograms the empty sessions, that is, sessions with zero
+; traffic. (The old parameter name is 'NoDrawZero'.)
+; The parameter corresponds to the '-n' command-line option.
 ;
-; Значение по умолчанию: 'No'.
+; Default value: 'No'.
 ;
-; Допустимые значения: 
+; Allowed values:
 ;
-;   NoDrawEmpty Yes     ; отмечать пустые сессии на графике
-;                       ; и учитывать при построении гистограмм
-;   NoDrawEmpty No      ; не отмечать пустые сессии на графике
-;                       ; и не учитывать при построении гистограмм
-;   NoDrawEmpty         ; то же, что 'NoDrawEmpty Yes'
+;   NoDrawEmpty Yes     ; mark the empty sessions on the load graph and take
+;                       ; into account in histograms
+;   NoDrawEmpty No      ; do not mark the empty sessions on the load graph and
+;                       ; do not take into account in histograms
+;   NoDrawEmpty         ; the same as 'NoDrawEmpty Yes'
 ;
-; Параметр 'NoDrawEmpty' можно использовать только в секции [COMMON].
+; The 'NoDrawEmpty' parameter can be specified in the [COMMON] section only.
 ; -----------------------------------------------------------------------------
 
 ; ProtectSummary Yes
 ;
-; Параметр определяет, выводить ли в сумарной информации в конце статистики
-; информацию по парольным и непарольным сессиям.
-; Параметру соответствует опция командной строки '-p'.
+; The parameter determines whether to print information on password protected
+; sessions and unprotected sessions in the summary information at the bottom of
+; the statistics. The parameter corresponds to the '-p' command-line option.
 ;
-; Значение по умолчанию: 'No'.
+; Default value: 'No'.
 ;
-; Допустимые значения: 
+; Allowed values:
 ;
-;   ProtectSummary Yes  ; выводить суммарную информацию по парольным
-;                       ; и непарольным сессиям
-;   ProtectSummary No   ; не выводить суммарную информацию по парольным
-;                       ; и непарольным сессиям
-;   ProtectSummary      ; то же, что 'ProtectSummary Yes'
+;   ProtectSummary Yes  ; print information on password protected sessions and
+;                       ; unprotected sessions
+;   ProtectSummary No   ; do not print information on password protected
+;                       ; sessions and unprotected sessions
+;   ProtectSummary      ; the same as 'ProtectSummary Yes'
 ;
-; Значение параметра учитывается только если форматы всех обрабатываемых
-; бинарных логов позволяют отмечать защищённые паролем сессии. Если хотя бы
-; один из обрабатываемых бинарных логов такой возможности не имеет, то
-; суммарная информация по парольным и непарольным сессиям выводиться не будет
-; независимо от значения параметра 'ProtectSummary'. В частности, это
-; относится к бинарным логам мейлера Binkd (старый формат T-Mail).
+; The value of the parameter is taken into account only if the formats of all
+; processed binary logs allow marking password-protected sessions.
+; If the format of at least one of the processed binary logs does not support
+; such marking, then the summary information on password protected sessions and
+; unprotected sessions will not be printed regardless of the value of the
+; 'ProtectSummary' parameter. In particular, this applies to binary logs of the
+; Binkd mailer (logs of the T-Mail old format).
 ;
-; Параметр 'ProtectSummary' можно использовать только в секции [COMMON].
+; The 'ProtectSummary' parameter can be specified in the [COMMON] section only.
 ; -----------------------------------------------------------------------------
 
 ; DecimalUnits No
 ;
-; Параметр определяет, использовать ли при выводе значений трафика единицы
-; измерения, основанные на десятичных степенях (kB, MB, GB), или основанные
-; на двоичных степенях (KiB, MiB, GiB).
-; Параметру соответствует опция командной строки '-r'.
+; The parameter determines whether to use units based on decimal powers
+; (kB, MB, GB) or based on binary powers (KiB, MiB, GiB) when printing traffic
+; values. The parameter corresponds to the '-r' command-line option.
 ;
-; Значение по умолчанию: 'No'.
+; Default value: 'No'.
 ;
-; Допустимые значения: 
+; Allowed values:
 ;
-;   DecimalUnits Yes    ; использовать десятичные единицы измерения:
-;                       ;   kB  - 1,000 байт
-;                       ;   MB  - 1,000,000 байт
-;                       ;   GB  - 1,000,000,000 байт
-;   DecimalUnits No     ; использовать двоичные единицы измерения:
-;                       ;   KiB - 1,024 байт
-;                       ;   MiB - 1,048,576 байт
-;                       ;   GiB - 1,073,741,824 байт
-;   DecimalUnits        ; то же, что 'DecimalUnits Yes'
+;   DecimalUnits Yes    ; use decimal units:
+;                       ;   kB  - 1,000 bytes
+;                       ;   MB  - 1,000,000 bytes
+;                       ;   GB  - 1,000,000,000 bytes
+;   DecimalUnits No     ; use binary units:
+;                       ;   KiB - 1,024 bytes
+;                       ;   MiB - 1,048,576 bytes
+;                       ;   GiB - 1,073,741,824 bytes
+;   DecimalUnits        ; the same as 'DecimalUnits Yes'
 ;
-; Чтобы сэкономить место в таблицах, обозначения величин в статистике выводятся
-; однобуквенными (K, M, G), а после суммарной информации выводится расшифровка,
-; означают ли эти буквы двоичные единицы измерения (KiB, MiB, GiB) или десятичные
-; (kB, MB, GB).
+; In order to keep right formatting, the designations after traffic values in
+; the statistics is a single-letter (K, M, G). After the summary information,
+; a decryption is printed whether they mean binary units (KiB, MiB, GiB) or
+; decimal (kB, MB, GB).
 ;
-; Параметр 'DecimalUnits' можно использовать только в секции [COMMON].
+; The 'DecimalUnits' parameter can be specified in the [COMMON] section only.
 ; -----------------------------------------------------------------------------
 
 ; AdvancedCPS Yes
 ;
-; Параметр определяет способ расчёта среднего CPS (Chars Per Second, что
-; эквивалентно bytes/s).
+; The parameter determines how to calculate the average CPS (Chars Per Second,
+; which is equivalent to bytes/s).
 ;
-; Значение по умолчанию: 'Yes'.
+; Default value: 'Yes'.
 ;
-; Допустимые значения: 
+; Allowed values:
 ;
-;   AdvancedCPS Yes     ; из длительности каждой непустой сессии (сессии с
-;                       ; ненулевым траффиком) вычитается средняя длительность
-;                       ; пустых сессий (с нулевым траффиком) для данного
-;                       ; адреса или группы адресов, а затем величина трафика
-;                       ; делится на сумму скорректированных длительностей
-;                       ; непустых сессий
+;   AdvancedCPS Yes     ; from the duration of each non-empty session (session
+;                       ; with non-zero traffic), the average duration of empty
+;                       ; sessions (with zero traffic) for a given address or
+;                       ; address group is subtracted, and then the traffic
+;                       ; value is divided by the sum of the adjusted durations
+;                       ; of non-empty sessions
 ;                       ;
-;   AdvancedCPS No      ; длительность сессий не корректируется перед
-;                       ; расчётом CPS
+;   AdvancedCPS No      ; duration of sessions is not adjusted before
+;                       ; calculating CPS
 ;                       ;
-;   AdvancedCPS         ; то же, что 'AdvancedCPS Yes'
+;   AdvancedCPS         ; the same as 'AdvancedCPS Yes'
 ;
-; Параметр 'AdvancedCPS' можно использовать как в секции [COMMON], так и
-; в секциях [LINE].
+; The 'AdvancedCPS' parameter can be specified in both the [LINE] and [COMMON]
+; sections.
 ; -----------------------------------------------------------------------------
 
 ; SwapInOut No
 ;
-; Параметр позволяет скорректировать ситуацию когда в бинарном логе
-; инвертирована отметка входящих и исходящих сессий (входящие отмечены как
-; исходящие, а исходящие как входящие). В частности, это относится к бинарным
-; логам мейлера Binkd.
+; The parameter allows you to fix the situation when the marks of incoming and
+; outgoing sessions are inverted (incoming are marked as outgoing, and outgoing
+; marked as incoming). In particular, this applies to Binkd mailer binary logs.
 ;
-; Значение по умолчанию: 'No'.
+; Default value: 'No'.
 ;
-; Допустимые значения: 
+; Allowed values:
 ;
-;   SwapInOut Yes       ; входящие сессии считать исходящими, а исходящие -
-;                       ; входящими
-;   SwapInOut No        ; не инвертировать направление сессий
+;   SwapInOut Yes       ; incoming sessions are considered outgoing and
+;                       ; outgoing sessions are considered incoming
+;   SwapInOut No        ; do not invert session direction
 ;                       ;
-;   SwapInOut           ; то же, что 'SwapInOut Yes'
+;   SwapInOut           ; the same as 'SwapInOut Yes'
 ;
-; Параметр 'SwapInOut' можно использовать как в секции [COMMON], так и
-; в секциях [LINE].
+; The 'SwapInOut' parameter can be specified in both the [LINE] and [COMMON]
+; sections.
 ; -----------------------------------------------------------------------------
 
 ; BinkdAborted In
 ;
-; В бинарном логе Binkd для оборванных сессий не содержится информации об их
-; направлении. Данный параметр определяет, считать ли оборванные сессии
-; входящими или исходящими.
+; Binkd mailer binary log does not contain information about direction for
+; aborted sessions. The 'BinkdAborted' paramter determines whether aborted
+; sessions are considered incoming or outgoing.
 ;
-; Значение по умолчанию: 'In'.
+; Default value: 'In'.
 ;
-; Допустимые значения: 
+; Allowed values:
 ;
-;   BinkdAborted In     ; все оборванные сессии считать входящими
+;   BinkdAborted In     ; all aborted sessions are considered incoming
 ;                       ;
-;   BinkdAborted Out    ; все оборванные сессии считать исходящими
+;   BinkdAborted Out    ; all aborted sessions are considered outgoing
 ;
-; Значение параметра учитывается только при обработки бинарных логов Binkd.
-; Для всех остальных поддерживаемых форматов этот параметр игнорируется.
+; The value of the parameter is taken into account only when processing binary
+; logs of the Binkd mailer. The paramete is ignored for all other supported
+; binary log formats.
 ;
-; Параметр 'BinkdAborted' можно использовать как в секции [COMMON], так и
-; в секциях [LINE].
+; The 'BinkdAborted' parameter can be specified in both the [LINE] and [COMMON]
+; sections.
 ; -----------------------------------------------------------------------------
 
 ; CutHistory 7
 ;
-; Параметр определяет, выполнять ли обрезание бинарного лога после построения
-; статистики. 
+; The parameter determines whether to truncate the binary log after statistics
+; generated.
 ;
-; Значение по умолчанию: 0 (обрезание лога не выполнять).
+; Default value: 0 (do not truncate the binary log).
 ;
-; Значением параметра является целое неотрицательное число, задающее количество
-; суток (включая текущие сутки), данные за которые будут сохранены в бинарном
-; логе после обрезания. Например,
+; The value of the parameter is a non-negative integer that specifies the
+; number of days (including the current day), the data for which will be
+; preserved in the binary log after truncating. For example:
 ;
-;   CutHistory 0  ; лог не обрезать
+;   CutHistory 0  ; do not truncate the binary log
 ;                 ;
-;   CutHistory 1  ; обрезать лог, сохранив записи за текущие сутки ("сегодня")
-;                 ;
-;   CutHistory 2  ; обрезать лог, сохранив записи за текущие и предыщущие сутки
-;                 ; ("вчера" и "сегодня")
-;   CutHistory 3  ; обрезать лог, сохранив записи за последние трое суток
-;                 ; ("позавчера", "вчера" и "сегодня")
-;   CutHistory 30 ; обрезать лог, сохранив записи за последние 30 суток,
-;                 ; включая текущие сутки
+;   CutHistory 1  ; truncate the binary log, preserving records for current day
+;                 ; 
+;   CutHistory 2  ; truncate the binary log, preserving records for current and
+;                 ; previous days (yesterday and today)
+;   CutHistory 3  ; truncate the binary log, preserving records for the last
+;                 ; three days (the day before yesterday, yesterday and today)
+;   CutHistory 30 ; truncate the binary log, preserving records for the last
+;                 ; 30 days, including the current day
 ;
-; Возможность обрезания бинарного лога реализована для логов следующих
-; форматов/мейлеров: логи Binkd, логи T-Mail старого и нового форматов,
-; логи KittenMail и логи всех версий собственного формата T-Hist.
-; Для остальных поддерживаемый форматов обрезание не выполняется, а параметр
-; 'CutHistory' игнорируется.
+; The ability to truncate the binary log is implemented for logs of the
+; following formats/mailers: Binkd binary logs, T-Mail binary logs of old and
+; new formats, KittenMail binary logs and binary logs of all versions of the
+; native T-Hist format. Other supported formats are not truncated, and the
+; 'CutHistory' parameter is ignored.
 ;
-; Параметр 'CutHistory' можно использовать как в секции [COMMON], так и
-; в секциях [LINE].
+; The 'CutHistory' parameter can be specified in both the [LINE] and [COMMON]
+; sections.
 
 ###############################################################################
 
-[LINE]           ; Начало секции с параметрами обработки первого бинарного лога
+[LINE]           ; Start of the section with parameters for the 1st binary log
 
 ; -----------------------------------------------------------------------------
 
 History /var/log/fido/binlog.dat,2,2
 
-; Параметр 'History' задаёт бинарный лог для обработки.
-; Этот параметр обязательно должен присутствовать в каждой секции [LINE],
-; и только по одному разу.
+; The 'History' parameter specifies the binary log to be processed.
+; This parameter must be present in each [LINE] section, and only once.
 ;
-; Формат параметра:
+; Parameter format:
 ;
 ;   History <binary_log>[,<N>[,<M>]]
 ;
-; Здесь <binary_log> - имя файла бинарного лога для обработки,
-;       <N> и <M>    - неотрицательные целые числа или пусто.
+; Here <binary_log> is the name of the binary log file for processing,
+;      <N> и <M>    are non-negative integers or is empty.
 ;
-; Запятые и числа должны идти сразу после имени файла без пробелов. Пробел,
-; символ табуляции или знак комментария завершают обработку параметра.
+; Commas and numbers must appear immediately after the filename without spaces.
+; A space, tab, or comment terminates the parameter.
 ;
-; Необязательные числа N и M задают максимальное число одновременно
-; проводящихся входящих (N) и исходящих (M) сессий. Эти значения нужны для
-; расчёта процента загрузки FTN-системы и для масштабирования гистограмм.
-; Возможность проводить одновременно несколько сессий типично для IP-мейлеров.
+; The optional numbers N and M specify the maximum number of simultaneous
+; incoming (N) and outgoing (M) sessions. These values are needed to calculate
+; the percentage of the FTN system load and to scale histograms. The ability
+; to make multiple sessions simultaneously is typical for IP mailers.
 ;
-; Если после имени бинарного лога нет запятой (а значит и нет чисел N и M),
-; то считается, что одновременно проводящиеся сессии отсутствуют, процент 
-; загрузки не корректируется, масштабирование гистограмм не производится.
-; Отсутствие одновременно проводящихся сессий типично для модемных линий.
+; If there is no comma after the name of the binary log (and therefore there
+; are no numbers N and M), then it is considered that there are no simultaneous
+; sessions, the percentage of load is not adjusted, the histograms are not
+; scaled. The absence of simultaneous sessions is typical for modem lines.
 ;
-; Если запятая после имени бинарного лога есть, то считается, что возможны
-; одновременно проводящиеся сессии. При этом если какое-либо из чисел
-; (или оба) отсутствует, то вместо отсутствующего числа по умолчанию
-; используется единица (не ноль!).
+; If there is a comma after the binary log name, then it is considered that
+; simultaneous sessions are possible. In this case, if any of the numbers
+; (or both) is missing, then instead of the missing number, the default is one
+; (not zero!).
 ;
-; Примеры:
+; Examples:
 ;
-;   History binlog.dat     ; одновременно проводящиеся сессии отсутствуют
-;                          ; (типично для модемных линий)
-;   History binlog.dat,1,1 ; одновременно может проводиться не более 1 входящей
-;                          ; и не более 1 исходящей сессий
-;   History binlog.dat,2,4 ; одновременно может проводиться не более 2 входящих
-;                          ; и не более 4 исходящих сессий
-;   History binlog.dat,2   ; одновременно может проводиться не более 2 входящих
-;                          ; и не более 1 исходящей сессий
-;   History binlog.dat,,4  ; одновременно может проводиться не более 1 входящей
-;                          ; и не более 4 исходящих сессий
-;   History binlog.dat,    ; то же, что 'History binlog.dat,1,1'
+;   History binlog.dat     ; no simultaneous sessions (typical for modem lines)
 ;                          ;
-;   History binlog.dat,,   ; то же, что 'History binlog.dat,1,1'
+;   History binlog.dat,1,1 ; no more than 1 incoming and no more than 
+;                          ; 1 outgoing can be held simultaneously
+;   History binlog.dat,2,4 ; no more than 2 incoming and no more than 
+;                          ; 4 outgoing can be held simultaneously
+;   History binlog.dat,2   ; no more than 2 incoming and no more than 
+;                          ; 1 outgoing can be held simultaneously
+;   History binlog.dat,,4  ; no more than 1 incoming and no more than 
+;                          ; 4 outgoing can be held simultaneously
+;   History binlog.dat,    ; the same as 'History binlog.dat,1,1'
+;                          ;
+;   History binlog.dat,,   ; the same as 'History binlog.dat,1,1'
 ;                          
-; Одно из двух чисел можно явно задать равным нулю. В этом случае считается,
-; что соответствующих сессий не бывает вообще. Если нулевым задано число
-; входящий сессий, то все сессии в бинарном логе будет считаться исходящими
-; независимо от их действительного направления. Аналогично, если нулевым
-; задано число исходящих сессий, то все сессии в бинарном логе будет считаться
-; входящими. В случае задания нулевых значений для обоих чисел программа
-; сообщит об ошибке и завершит работу.
+; One of the two numbers can be explicitly set to zero. In this case, it is
+; considered that there are no corresponding sessions at all. If the number of
+; incoming sessions is set to zero, then all sessions in the binary log will be
+; considered outgoing regardless of their actual direction. Similarly, if the
+; number of outgoing sessions is set to zero, then all sessions in the binary
+; log will be considered incoming. If you set both numbers to zero, the program
+; will report an error and exit.
 ;
-; Примеры:
+; Examples:
 ;
-;   History binlog.dat,0,4 ; входящих сессий не бывает, возможно не более
-;                          ; 4 исходящих сессий одновременное
-;   History binlog.dat,2,0 ; исходящих сессий не бывает, возможно не более
-;                          ; 2 входящих сессий одновременное
-;   History binlog.dat,0   ; то же, что 'History binlog.dat,0,1'
+;   History binlog.dat,0,4 ; there are no incoming sessions, and no more than
+;                          ; 4 outgoing sessions simultaneously
+;   History binlog.dat,2,0 ; there are no outgoing sessions, and no more than
+;                          ; 2 incoming sessions simultaneously
+;   History binlog.dat,0   ; the same as 'History binlog.dat,0,1'
 ;                          ; 
-;   History binlog.dat,,0  ; то же, что 'History binlog.dat,1,0'
+;   History binlog.dat,,0  ; the same as 'History binlog.dat,1,0'
 ;                          ; 
-;   History binlog.dat,0,0 ; ошибка
+;   History binlog.dat,0,0 ; error
 ;
-; Замечание 1. Из-за особенностей формата бинарных логов Binkd, при их задании
-; обязательно требуется указать хотя бы одну запятую после имени файла. Только
-; так T-Hist может отличить бинарный лог Binkd от бинарных логов других
-; мейлеров, использующих формат лога старых версий T-Mail.
+; Note 1. Due to the peculiarities of the Binkd binary logs, when specifying
+; them, it is obligatory to specify at least one comma after the file name.
+; This is the only way T-Hist can distinguish the Binkd binary log from the
+; binary logs of other mailers that using the log format of older versions
+; of T-Mail.
 ;
-; Замечение 2. Для бинарных логов мейлеров FrontDoor, Bink/+, BinkleyTerm-XE,
-; FhMail, Internet Rex, KittenMail и The Brake! значения N и M игнорируются,
-; процент загрузки не корректируется, гистограммы не масштабируются.
+; Note 2. For binary logs of FrontDoor, Bink/+, BinkleyTerm-XE, FhMail,
+; Internet Rex, KittenMail и The Brake!, the N and M values are ignored,
+; the load percentage is not adjusted, the histograms are not scaled.
 ;
-; Параметр 'History' можно использовать только в секции [LINE].
+; The 'History' parameter can be specified in the [LINE] section only.
 ; -----------------------------------------------------------------------------
 
-; Name "Первая линия"
+; Name "The first line"
 ; 
-; Параметр задаёт текстовую строку, которая будет выведена перед таблицей
-; сессий и перед гистограммами для данного бинарного лога.
+; The parameter specifies the text string that will be printed before the
+; session table and before the histograms for this binary log.
 ;
-; Значение по умолчанию:
+; Default value:
 ;
-;   Если обрабатывается только один бинарный лог - пустая строка.
+;   - an empty string if only one binary log is processed;
 ;
-;   Если обрабатывается несколько бинарных логов - строка "Line N",
-;   где N - порядковый номер секции [LINE] в конфигурационном файле.
+;   - string "Line N," if several binary logs are processed, where N is the
+;     sequence number of the section [LINE] in the configuration file.
 ;
-; Параметр 'Name' можно использовать только в секции [LINE].
+; The 'Name' parameter can be specified in the [LINE] section only.
 
 ###############################################################################
 
-;[LINE]         ; Начало секции с параметрами обработки второго бинарного лога
+;[LINE]         ; Start of the section with parameters for the 2nd binary log
 
 ; -----------------------------------------------------------------------------
 
 ; History /var/log/fido/binkd.sts,2,2
-;		; бинарный лог мейлера Binkd, способного одновременно проводить
-;               ; не более 2 входящих и не более 2 исходящих сессий
+;		        ; binary log of Binkd mailer that simultaneously hold no more
+;               ; than 2 incoming and no more than 2 outgoing sessions
 ;
 ; Name "Binkd line"
 ;
-; SwapInOut Yes ; для данного бинарного лога менять местами отметки входящих
-;               ; и исходящих сессий
+; SwapInOut Yes ; for this binary log, the marks of incoming and outgoing
+;               ; sessions should be swapped
 ;
 ; BinkdAborted Out
-;               ; считать все оборванные сессии исходящими
+;               ; for this binary log, aborted sessions are considered outgoing
 ;
-; BusyHist TIO$ ; для данного бинарного лога строить только непустые
-;               ; гистограммы: общей загрузки, для входящих сессий,
-;               ; для исходящих сессий
+; BusyHist TIO$ ; for this binary log, build only non-empty histograms:
+;               ; total load, incoming sessions, outgoing sessions
 ;
-; CutHistory 30 ; обрезать бинарный лог после обработки, оставляя только записи
-;               ; за последние 30 суток, включая текущие сутки
+; CutHistory 30 ; for this binary log, truncate it after the processing,
+;               ; preserving records for the last 30 days, including
+;               ; the current day
 
 ###############################################################################
 
-;[LINE]         ; Начало секции с параметрами обработки третьего бинарного лога
+;[LINE]         ; Start of the section with parameters for the 3rd binary log
 
 ; -----------------------------------------------------------------------------
 
@@ -694,53 +709,54 @@ History /var/log/fido/binlog.dat,2,2
 ; Name "qico line"
 ;
 ; TimeShift Auto
-;               ; для данного бинарного лога  прибавлять ко времени начала
-;               ; каждой сессии смещение локального времени относительно UTC
+;               ; for this binary log, shift the start time of each session by
+;               ; the difference between local time and UTC which was at the
+;               ; time of the session
 ;
 ; BusyHist TIOPU$
-;               ; для данного бинарного лога строить все непустые гистограммы
+;               ; for this binary log, build all non-empty histograms
 ;
-; CutHistory 7  ; обрезать бинарный лог после обработки, оставляя только записи
-;               ; за последние 7 суток, включая текущие сутки
+; CutHistory 7  ; for this binary log, truncate it after the processing,
+;               ; preserving records for the last 7 days
 
 ###############################################################################
 
-[COMMON]        ; Продолжение секции с общими для всех логов параметрами
+[COMMON]        ; Continuation of the section with parameters common to all
+                ; binary logs
 
 ; -----------------------------------------------------------------------------
 
-; FTN-адреса, для которых создаётся статистика, задаются с помощью параметров
-; 'Addr' и опций командной строки '-a'. Формат параметра:
+; FTN addresses for which statistics are generated are specified using the
+; 'Addr' parameters and the '-a' command-line options. Parameter format:
 ;
 ; Addr <address> ["<description>"]
 ;
-; где  <address>     - FTN-адрес вида '<Zone>:<Net>/<Node>.<Point>'
+; Here <address>     - FTN addresses '<Zone>:<Net>/<Node>.<Point>'
 ;
-;      <description> - необязательная текстовая строка с описанием адреса,
-;                      которая может выводиться справа от строки таблицы
-;                      и строки графика в режиме широкого экрана
-; Например,
+;      <description> - optional text string describing the address, which can
+;                      be displayed to the right of the table row and the graph
+;                      row in widescreen mode
+; For example:
 ;
-; Addr 2:5020/378.0 "Мой адрес"
+; Addr 2:5020/378.0 "My address"
 ;
-; Каждое из полей адреса <Zone>, <Net>, <Node>, <Point> - либо целое число
-; от 0 до 32767 включительно, либо символ подстановки '*', либо пусто.
+; Each of the address fields <Zone>, <Net>, <Node>, <Point> is either
+; an integer from 0 to 32767 inclusive, a wildcard '*', or empty.
 ;
-; Параметры 'Addr' можно использовать многократно, но только в секции [COMMON]
+; 'Addr 'parameters can be reused, but only in the [COMMON] section.
 ;
 ; -----------------------------------------------------------------------------
 ;
-; Использование хотя бы одного символа подстановки '*' при задании адреса
-; делает этот адрес группой. Для каждого адреса из бинарного лога, который
-; соответствует хотя бы одной заданной группе, будет создана строка таблицы
-; линков и строка графика. Также сессии с этим адресом будут учтены в групповой
-; статистике для этой группы в таблице групп и на графике для групп.
+; Using at least one wildcard '*' when specifying an address makes that address
+; a group. For each address from the binary log that corresponds to at least
+; one specified group, a line in the link table  and a graph row will be
+; created. Also, sessions with this address will be taken into account in group
+; statistics for this group in the group table and in the graph for groups.
 ;
-; Любое из полей <Zone>, <Net>, <Node>, <Point> может быть пропущено.
-; Отсутствующие поля автоматически заменяются на символы подстановки '*'.
-; Примеры:
+; Any of the <Zone>, <Net>, <Node>, <Point> fields can be empty. Missing fields
+; are automatically replaced with wildcards '*'. Examples:
 ;
-; ### что задано ### ; ### что будет использовано ###
+; ###   specified   ###   will be used   ###
 ;
 ; Addr 2:5020/378    ; Addr 2:5020/378.*
 ; Addr 2:5020        ; Addr 2:5020/*.*
@@ -769,66 +785,65 @@ History /var/log/fido/binlog.dat,2,2
 ;
 ; -----------------------------------------------------------------------------
 ;
-; Существуют предопределённые имена адресов и групп адресов, которые можно
-; использовать в параметрах 'Addr' и опциях командной строки '-a':
+; There are predefined address names and address groups that can be used in the
+; 'Addr' parameters and '-a' command-line options:
 ;
-; Addr All           ; то же, что 'Addr *:*/*.*', то есть группа, охватывающая
-;                    ; все сессии (как удачные, так и неудачные) со всеми
-;                    ; адресами, встретившимися при обработке бинарных логов
+; Addr All           ; the same as 'Addr *:*/*.*', that is, a group covering
+;                    ; all sessions (both successful and unsuccessful) with
+;                    ; all addresses encountered when processing binary logs
 ;                    
-; Addr Failed        ; подобно 'Addr All', но только для неудачных сессий
-;                    ; (оборванных; с неудачным хэндшейком; завершившихся
-;                    ; из-за какой-либо ошибки) с любыми адресами
+; Addr Failed        ; like the 'Addr All', but only for failed sessions
+;                    ; (aborted; with failed handshake; terminated due to any
+;                    ; error) with any addresses
 ;                    
-; Addr Unresolved    ; то же, что 'Addr 0:0/0.0', то есть любая сессия, \
-; Addr Undefined     ; завершившаяся неудачно на этапе хэндшейка        \
-; Addr Unknown       ; до того, как был определён FTN-адрес             \
+; Addr Unresolved    ; the same as 'Addr 0:0/0.0', that is, any session, \
+; Addr Undefined     ; failed at handshake stage before the FTN address  \
+; Addr Unknown       ; was resolved                                      \
 ; Addr None          ; 
 ;
-; Группа 'Failed' включает в себя 'Unresolved'/'Undefined'/'Unknown'/'None'.
+; The 'Failed' group includes 'Unresolved'/'Undefined'/'Unknown'/'None'.
 ;
 ; -----------------------------------------------------------------------------
 ;
-; Можно исключать определенные адреса и группы адресов из статистики.
-; Для этого перед адресом нужно поставить символ '!'. Например:
+; You can exclude specific addresses and address groups from statistics.
+; To do this, you need to put the '!' before the address. Examples:
 ;
-; Addr !2:5020/378.1 ; исключить из статистики адрес 2:5020/378.1
+; Addr !2:5020/378.1 ; exclude address 2:5020/378.1
 ;                    ;
-; Addr !2:5020/378   ; исключить из статистики группу адресов 2:5020/378.*
+; Addr !2:5020/378   ; exclude address group 2:5020/378.*
 ;                    ;
-; Addr !2:*/9999.*   ; исключить из статистики группу адресов 2:*/9999.*
+; Addr !2:*/9999.*   ; exclude address group 2:*/9999.*
 ;                    ;
-; Addr !Unresolved   ; исключить из статистики адрес 0:0/0.0, который
-;                    ; соответствует сессиям, завершившимся неудачно на этапе
-;                    ; хэндшейка до того, как был определён FTN-адрес
+; Addr !Unresolved   ; exclude address 0:0/0.0, which corresponds to sessions
+;                    ; that failed at the handshake stage before the
+;                    ; FTN address was resolved
 ;                    ;
-; Addr !Failed       ; исключить из статистики все неудачные сессии, как с
-;                    ; конкретными адресами, так и с неопределёнными адресами
+; Addr !Failed       ; exclude all unsuccessful sessions, both with resolved
+;                    ; addresses and with unresolved addresses
 ;
 ; -----------------------------------------------------------------------------
 ;
-; Порядок задания адресов с помощью параметров 'Addr' неважен. Независимо от
-; того, в каком порядке заданы адреса и группы адресов, при генерации
-; статистики они будут отсортированы от менее общих к более общим. При этом
-; исключаемые адреса и группы адресов будут размещены в начале списка. Повторы
-; одних и тех же адресов будут игнорироваться. Подробнее о сортировке адресов
-; читайте в файле документации T-HIST-ru.md
+; Order of specifying addresses using 'Addr 'parameters is not important.
+; Regardless of the order in which addresses and address groups are specified,
+; when generating statistics, they will be sorted from less general to more
+; general. Excluded addresses and address groups will be placed at the top of
+; the list. Duplicates of the same addresses will be ignored.
 ;
-; В процессе генерации статистики для каждой прочитанной из бинарного лога
-; сессии производится просмотр отсортированного списка адресов от начала к
-; концу. Если адрес совпадёт с исключаемым из статистики, просмотр прекратится,
-; и сессия будет проигнорирована. Иначе для каждого заданного параметрами
-; 'Addr' или опциями '-a' адреса, с которым совпадёт прочитанный из бинарного
-; лога адрес, будет добавлена информация об обрабатываемой сессии. После
-; совпадения с неисключаемым адресом процесс не прерывается, и список адресов
-; продолжает просматриваться до конца. Это позволяет учесть обрабатываемую
-; сессию сразу в нескольких групповых статистиках.
+; During the statistics generating for each session read from the binary log,
+; a sorted list of addresses is browsed from beginning to end. If the address
+; matches the one excluded from the statistics, the browsing will stop and
+; the session will be ignored. Otherwise, for each address specified by the
+; 'Addr' parameters or the '-a' command-line options, with which the address
+; read from the binary log will match, information about the session will be
+; added. After matching the non-excluded address, the process is not
+; interrupted, and the list of addresses continues to be browsed to the end.
+; This allows you to take into account the processed session in several group
+; statistics at once. 
 ;
 ; -----------------------------------------------------------------------------
 ;
-; Если в конфигурационном файле не задано ни одного параметра 'Addr', то при
-; генерации статистики будет использована группа по умолчанию 'Addr All',
-; (синоним группы 'Addr *:*/*.*'), охватывающая все сессии со всеми адресами. 
+; If no 'Addr 'parameter is specified in the configuration file, then the
+; default group 'Addr All' (synonym for 'Addr *:*/*.*') will be used.
 ;
 ; -----------------------------------------------------------------------------
 
@@ -837,6 +852,6 @@ Addr Failed
 
 ###############################################################################
 #                                                                             #
-#                      Завершение конфигурационного файла                     #
+#                     End of the T-Hist configuration file                    #
 #                                                                             #
 ###############################################################################

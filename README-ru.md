@@ -19,7 +19,7 @@
 Supported:<br>[Binkd](https://github.com/shadowlmd/binkd), [qico 0.60.2+](https://github.com/glasslike/qico), T-Mail, Argus,
 Internet Rex, FrontDoor, Bink/+, FhMail,<br>BinkleyTerm-XE, The Brake!, KittenMail, DVMmail, XMail32, BasicMail<br>
 and any other FTN-mailers using the T-Hist or T-Mail binary log formats<br><br>
-Version 1.9.0<br><br>
+Version 1.10.0<br><br>
 Linux (x86_64, i686, arm64) and Windows (Win64, Win32) executables
 
 ---
@@ -71,13 +71,16 @@ Linux (x86_64, i686, arm64) and Windows (Win64, Win32) executables
 
 Каталог с документацией содержит:
 
-- файлы [T-HIST-ru.md](./doc/T-HIST-ru.md) и [T-HIST-ru.html](./doc/T-HIST-ru.html) с описанием `T-Hist` и сопутствующих утилит;
-- пример конфигурационного файла [t-hist.ctl](./doc/t-hist.ctl) с подробным описанием параметров;
-- файлы [FORMATS-ru.md](./doc/FORMATS-ru.md) и [FORMATS.md](./doc/FORMATS.md) с описанием форматов бинарных логов, включая несколько версий собственного
-  формата `T-Hist` (на русском и английском языках);
+- файлы [T-HIST-ru.md](./doc/T-HIST-ru.md) и [T-HIST-ru.html](./doc/T-HIST-ru.html) с описанием `T-Hist` и сопутствующих утилит (на русском языке);
+- пример конфигурационного файла [t-hist.ctl](./doc/t-hist.ctl) с подробным описанием параметров на английском языке;
+- пример конфигурационного файла [t-hist-ru.ctl](./doc/t-hist-ru.ctl) с подробным описанием параметров на русском языке;
+- файлы [FORMATS-ru.md](./doc/FORMATS-ru.md) и [FORMATS.md](./doc/FORMATS.md) с описанием форматов бинарных логов, включая
+  несколько версий собственного формата `T-Hist` (на русском и английском языках);
 - старый файл документации [t-hist-old.txt](./doc/t-hist-old.txt) от версии `0.30.alpha7`, приведённый в справочных целях.
 
 Кодировка текстовых файлов UTF-8.
+
+Все утилиты являются свободным программным обеспечением, распространяемым под лицензией MIT.
 
 ## Виды генерируемой статистики
 
