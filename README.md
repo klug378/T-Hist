@@ -19,7 +19,7 @@ This software is intended for use in the FidoNet computer network and other FTN-
 Supported:<br>[Binkd](https://github.com/shadowlmd/binkd), [qico 0.60.2+](https://github.com/glasslike/qico), T-Mail, Argus,
 Internet Rex, FrontDoor, Bink/+, FhMail,<br>BinkleyTerm-XE, The Brake!, KittenMail, DVMmail, XMail32, BasicMail<br>
 and any other FTN-mailers using the T-Hist or T-Mail binary log formats<br><br>
-Version 1.10.0<br><br>
+Version 1.11.0<br><br>
 Linux (x86_64, i686, arm64) and Windows (Win64, Win32) executables
 
 ---
@@ -427,3 +427,5 @@ new ideas for `T-Hist`; as well as everyone whose ideas, suggestions and tests a
 ---
 
 Mikhail Markovskiy (klug), 2:5020/378
+
+https://github.com/klug378/T-Hist

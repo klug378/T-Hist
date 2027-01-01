@@ -10,6 +10,43 @@
 
 - The terms `group`, `group of addresses` means an address defined in the `Addr` parameter or in the `-a` command-line option with at least one wildcard char `*`.
 
+## [1.11.0] - 2027-01-01
+
+#### Added
+
+- Added new predefined groups of addresses:
+
+  - `Addr Normal` – group to which all successful sessions with any addresses belong
+
+    (union of the groups `Normal` and `Failed` gives the group `All`);
+
+  - `Addr Protected` – group to which all password-protected sessions with any addresses belong;
+
+  - `Addr Unprotected` – group to which all unprotected sessions with any addresses belong
+
+    (union of the groups `Protected` and `Unprotected` gives the group `All`);
+
+  - `Addr Listed` – group to which all sessions with any listed addresses belong (that is, sessions with addresses present in the in the nodelists
+    specified in the mailer configuration);
+
+  - `Addr Unlisted` – group to which all sessions with any unlisted addresses belong
+
+    (union of the groups `Listed` and `Unlisted` gives the group `All`).
+
+  The `Protected` and `Unprotected` groups are taken into account when generating statistics only if the formats of all processed binary logs allow marking
+  password-protected sessions. If at least one of the processed binary logs does not have this ability, the `Protected` and `Unprotected` groups are ignored,
+  which is reported in `stderr`. In particular, these groups are ignored for the binary logs of Binkd mailer.
+
+  The `Listed` and `Unlisted` groups are taken into account when generating statistics only if the formats of all processed binary logs allow marking sessions
+  with listed addresses. So far, only binary logs of the native `T-Hist` format contain such marks (a binary log of this format is used in the qico 0.60.2+ mailer).
+  If at least one of the processed binary logs does not have this ability, the `Listed` and `Unlisted` groups are ignored, which is reported in `stderr`.
+
+#### Changed
+
+- Sessions with an unresolved FTN-address due to handshake failure are set to the status `Aborted`/`Failed` and the statuses `Listed` and `Password protected` are reset
+  regardless of how these statuses are stored in the binary log. This change does not affect the `DmpHist` utility. It prints the sessions status bits exactly as
+  they are stored in the binary log.
+
 ## [1.10.0] - 2026-12-24
 
 #### Added
@@ -631,7 +668,7 @@ in the binary logs of The Brake! mailer only session records will be processed. 
 
 - Minor resizing the columns width of the links and groups tables.
 
-- The `DmpHist` utility now print a more detailed description of sessions status bits at the end of the table.
+- The `DmpHist` utility now print a more detailed description of session status bits at the end of the table.
 
 ## [1.0.3] - 2026-08-18
 

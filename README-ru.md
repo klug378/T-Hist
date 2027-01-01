@@ -19,7 +19,7 @@
 Supported:<br>[Binkd](https://github.com/shadowlmd/binkd), [qico 0.60.2+](https://github.com/glasslike/qico), T-Mail, Argus,
 Internet Rex, FrontDoor, Bink/+, FhMail,<br>BinkleyTerm-XE, The Brake!, KittenMail, DVMmail, XMail32, BasicMail<br>
 and any other FTN-mailers using the T-Hist or T-Mail binary log formats<br><br>
-Version 1.10.0<br><br>
+Version 1.11.0<br><br>
 Linux (x86_64, i686, arm64) and Windows (Win64, Win32) executables
 
 ---
@@ -289,7 +289,7 @@ iconv -f UTF-8 -t CP866 in.txt -o out.txt
 
 Но некоторые из поддерживаемых мейлеров содержат в бинарных логах текстовую информацию о FTN-системах, с которыми проводились сессии, или информацию
 о протоколе соединения, или диагностические сообщения. К таким мейлерам относятся: qico 0.60.2+, Internet Rex, FrontDoor, Bink/+, FhMail, BinkleyTerm-XE,
-KittenMail, The Brake!, некоторые мейлеры с логами в формате T-Mail версии 2603 и новее, и мейлеры, использующими бинарные логи формата `T-Hist`.
+KittenMail, The Brake!, некоторые мейлеры с логами в формате T-Mail версии 2603 и новее, и мейлеры, использующие бинарные логи формата `T-Hist`.
 Для этих мейлеров текстовая информация будет выводиться в режиме широкого экрана.
 
 Для управления режимом широкого экрана используется параметр `WideScreen` в конфигурационном файле или опция командной строки `-w`.
@@ -305,8 +305,8 @@ KittenMail, The Brake!, некоторые мейлеры с логами в ф�
 
 Если какой-либо из параметров задан и в конфигурационном файле, и с помощью опции командной строки, то будет использоваться значение из командной строки.
 
-Описания всех параметров и всех опций командной строки приведены в примере конфигурационного файла [t-hist.ctl](./doc/t-hist.ctl) и в файле документации
-[T-HIST-ru.md](./doc/T-HIST-ru.md), которые находятся в каталоге [doc](./doc).
+Описания всех параметров и всех опций командной строки приведены в примере конфигурационного файла [t-hist-ru.ctl](./doc/t-hist-ru.ctl) и
+в файле документации [T-HIST-ru.md](./doc/T-HIST-ru.md), которые находятся в каталоге [doc](./doc).
 
 ## Собственный формат бинарных логов. Конвертер форматов
 
@@ -451,3 +451,5 @@ Format : Binkd (T-Mail old)
 ---
 
 Mikhail Markovskiy (klug), 2:5020/378
+
+https://github.com/klug378/T-Hist

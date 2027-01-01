@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 1996-2026 Mikhail Markovskiy (klug) 2:5020/378
+ * Copyright (c) 1996-2027 Mikhail Markovskiy (klug) 2:5020/378
  * SPDX-License-Identifier: MIT
  */
 
@@ -7,21 +7,21 @@
 
 #include "mailers.h"
 
-#if defined(_T_HIST) || defined(_DMPHIST)
-
 int isMailerMarkListedSessions(uint8_t Mailer)
 {
 	uint8_t n = (Mailer & M_BINKDINVERTMASK);	// reset Binkd bit
 	return (n == M_THIST3) || (n == M_THIST2) || (n == M_THIST1);
 }
 
-#ifdef _T_HIST
+#if defined(_T_HIST) || defined(_LNKSTAT)
 
 int isMailerMarkProtectedSessions(uint8_t Mailer)
 {
 	uint8_t n = (Mailer & M_BINKDINVERTMASK);	// reset Binkd bit
 	return (n == M_THIST3) || (n == M_THIST2) || (n == M_THIST1) || (n == M_TMAIL) || (n == M_KITTEN) || (n == M_BTXE) || (n == M_BINKPLUS);
 }
+
+#ifdef _T_HIST
 
 int isMailerMarkAbortedSessions(uint8_t Mailer)
 {

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 1996-2026 Mikhail Markovskiy (klug) 2:5020/378
+ * Copyright (c) 1996-2027 Mikhail Markovskiy (klug) 2:5020/378
  * SPDX-License-Identifier: MIT
  */
 
@@ -22,7 +22,7 @@ const char* const g_CantOpen       = "Can't open %s\n";
 const char* const g_ReadError      = "Binary log %s is empty or file read error; we skip it\n";
 const char* const g_UnknownOption  = "Unknown command line option or invalid its value: %s\nUse -h, --help, -help or -? to help";
 const char* const g_ConfigNotFound = "Config file %s not found.";
-const char* const g_InvalidAddr    = "Invalid address %s in 'Addr' parameter skipped\n";
+const char* const g_InvalidAddr    = "Invalid address '%s' in 'Addr' parameter or '-a' command line option; we skip it\n";
 
 #if defined(_WIN32) || defined(_WIN64)
 const char* const g_NullDevice = "nul";

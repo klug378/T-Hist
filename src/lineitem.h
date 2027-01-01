@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 1996-2026 Mikhail Markovskiy (klug) 2:5020/378
+ * Copyright (c) 1996-2027 Mikhail Markovskiy (klug) 2:5020/378
  * SPDX-License-Identifier: MIT
  */
 
@@ -86,13 +86,6 @@ struct LineItem
 
   #ifdef _T_HIST
 
-        uint8_t  HistogramMask;
-
-        unsigned int CutShift;
-
-        char*    LineName;
-        unsigned int LineNameUtf8Len;
-
         uint64_t TotBytesProtRcv;
         uint64_t TotBytesProtSnt;
 
@@ -104,6 +97,14 @@ struct LineItem
         unsigned int TotProtSesIn;
         unsigned int TotProtSesOut;
         unsigned int TotProtSesOk;
+
+//  #ifdef _T_HIST
+        uint8_t  HistogramMask;
+
+        unsigned int CutShift;
+
+        char*    LineName;
+        unsigned int LineNameUtf8Len;
 
         unsigned int BusyArray[INTERVALS_ARRAY_SIZE];
         unsigned int InArray[INTERVALS_ARRAY_SIZE];

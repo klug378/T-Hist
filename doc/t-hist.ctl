@@ -732,6 +732,7 @@ History /var/log/fido/binlog.dat,2,2
 ; Addr <address> ["<description>"]
 ;
 ; Here <address>     - FTN addresses '<Zone>:<Net>/<Node>.<Point>'
+;		       or the name of one of the predefined groups (see below)
 ;
 ;      <description> - optional text string describing the address, which can
 ;                      be displayed to the right of the table row and the graph
@@ -785,23 +786,58 @@ History /var/log/fido/binlog.dat,2,2
 ;
 ; -----------------------------------------------------------------------------
 ;
-; There are predefined address names and address groups that can be used in the
+; There are predefined address and address groups that can be used in the
 ; 'Addr' parameters and '-a' command-line options:
 ;
-; Addr All           ; the same as 'Addr *:*/*.*', that is, a group covering
-;                    ; all sessions (both successful and unsuccessful) with
-;                    ; all addresses encountered when processing binary logs
+; Addr All           ; the same as 'Addr *:*/*.*', that is, group to which all
+;                    ; sessions (both successful and unsuccessful) with
+;                    ; any addresses belong
 ;                    
-; Addr Failed        ; like the 'Addr All', but only for failed sessions
-;                    ; (aborted; with failed handshake; terminated due to any
-;                    ; error) with any addresses
+; Addr Failed        ; group to which all unsuccessful sessions (aborted;
+;                    ; with failed handshake; terminated due to any error) with
+;                    ; any addresses belong
 ;                    
-; Addr Unresolved    ; the same as 'Addr 0:0/0.0', that is, any session, \
-; Addr Undefined     ; failed at handshake stage before the FTN address  \
-; Addr Unknown       ; was resolved                                      \
+; Addr Normal        ; group to which all successful sessions with
+;                    ; any addresses belong
+;
+;      Union of the groups 'Failed' and 'Normal' gives the group 'All'.
+;
+; Addr Protected     ; group to which all password-protected sessions with
+;                    ; any addresses belong
+;
+; Addr Unprotected   ; group to which all unprotected sessions with
+;                    ; any addresses belong
+;
+;      Union of the groups 'Protected' and 'Unprotected' gives the group 'All'.
+; 
+; Addr Listed        ; group to which all sessions with any listed addresses
+;                    ; belong (that is, sessions with addresses present in the
+;                    ; in the nodelists specified in the mailer configuration)
+;
+; Addr Unlisted      ; group to which all sessions with any unlisted addresses
+;                    ; belong
+;
+;      Union of the groups 'Listed' and 'Unlisted' gives the group 'All'.
+;
+; 
+; Addr Unresolved    ; the same as 'Addr 0:0/0.0', that is, any session,
+; Addr Undefined     ; failed at handshake stage before the FTN address was
+; Addr Unknown       ; resolved
 ; Addr None          ; 
 ;
 ; The 'Failed' group includes 'Unresolved'/'Undefined'/'Unknown'/'None'.
+;
+;
+; The 'Protected' and 'Unprotected' groups are taken into account when
+; generating statistics only if the formats of all processed binary logs allow
+; marking password-protected sessions. If at least one of the processed binary
+; logs does not have this ability, the 'Protected' and 'Unprotected' groups
+; are ignored.
+;
+; The 'Listed' and 'Unlisted' groups are taken into account when generating
+; statistics only if the formats of all processed binary logs allow marking
+; sessions with listed addresses. If at least one of the processed binary logs
+; does not have this ability, the 'Listed' and 'Unlisted' groups are ignored.
 ;
 ; -----------------------------------------------------------------------------
 ;
@@ -842,8 +878,9 @@ History /var/log/fido/binlog.dat,2,2
 ;
 ; -----------------------------------------------------------------------------
 ;
-; If no 'Addr 'parameter is specified in the configuration file, then the
-; default group 'Addr All' (synonym for 'Addr *:*/*.*') will be used.
+; If neither the configuration file nor the command-line options specify any
+; addresses, then the default group 'Addr All' (the same as 'Addr *:*/*.*')
+; will be used.
 ;
 ; -----------------------------------------------------------------------------
 

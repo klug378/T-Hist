@@ -1,24 +1,22 @@
 /*
- * Copyright (c) 1996-2026 Mikhail Markovskiy (klug) 2:5020/378
+ * Copyright (c) 1996-2027 Mikhail Markovskiy (klug) 2:5020/378
  * SPDX-License-Identifier: MIT
  */
 
 #ifdef DEBUG
 
-const char* dashstr = "-------------------------------------------------------------------------------------------------\n";
+const char* dashstr = "----------------------------------------------------------------------------------------------------------------------------------------\n";
 
 void PrintNodeItemList()
 {
-	fputs("                 S     EG F  TALPU - Skip Expanded Group Failed TextBad AdvCPS Listed Protected Used\n", stderr);
+	fputs("\n                 S....TAU GElLpPFN - Skip . . . . TextBad AdvCPS Used Group Expanded unlisted Listed unprotected Protected Failed Normal\n", stderr);
 	fputs(dashstr, stderr);
 
 	for(pNodeItem = pNodeItemFirst; pNodeItem; pNodeItem = pNodeItem->Next)
 	{
 		uint16_t mask = pNodeItem->TypeMask;
-		sPrintAddr(&pNodeItem->Addr, mask, strbuff, 16);
-		if(mask & N_SKIP) fputc('!', stderr);
+		sPrintAddr(&pNodeItem->Addr, mask, strbuff, 17);
 		fprintf(stderr, "%s", strbuff);
-		if( !(mask & N_SKIP) ) fputc(' ', stderr);
 		fprintf(stderr, "%08b %08b", mask >> 8, mask & 0xFF);
 		if(pNodeItem->SystemName) fprintf(stderr, "  \"%s\"", pNodeItem->SystemName);
 		fputc('\n', stderr);

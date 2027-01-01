@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 1996-2026 Mikhail Markovskiy (klug) 2:5020/378
+ * Copyright (c) 1996-2027 Mikhail Markovskiy (klug) 2:5020/378
  * SPDX-License-Identifier: MIT
  */
 
@@ -759,9 +759,10 @@ int fSaveTH2asTH3(int fileOutHandle, const uint8_t* pRawRecord)
 }
 
 // returns the number of bytes written
-int fSaveTH2asTH1(int fileOutHandle, const uint8_t* pRawRecord)
+int fSaveTH2asTH1(int fileOutHandle, uint8_t* pRawRecord)
 {
 	int SizeOfRecord = sizeof(struct THistLogInfo);
+	memset(pRawRecord + (*pRawRecord) + 1, 0, SizeOfRecord - (*pRawRecord));
 	write(fileOutHandle, pRawRecord + 1, SizeOfRecord);
 	return SizeOfRecord;
 }
@@ -769,11 +770,10 @@ int fSaveTH2asTH1(int fileOutHandle, const uint8_t* pRawRecord)
 // returns the number of bytes written
 int fSaveTH3asTH1(int fileOutHandle, uint8_t* pRawRecord)
 {
-	memset(pRawRecord + (*pRawRecord) + 1, 0, 5);
-
 	int SizeOfRecord = sizeof(struct THistLogInfo);
+//	memset(pRawRecord + (*pRawRecord) + 1, 0, 5);
+	memset(pRawRecord + (*pRawRecord) + 1, 0, SizeOfRecord - (*pRawRecord));
 	write(fileOutHandle, pRawRecord + 1, SizeOfRecord);
-
 	return SizeOfRecord;
 }
 

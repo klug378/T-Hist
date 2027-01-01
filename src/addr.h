@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 1996-2026 Mikhail Markovskiy (klug) 2:5020/378
+ * Copyright (c) 1996-2027 Mikhail Markovskiy (klug) 2:5020/378
  * SPDX-License-Identifier: MIT
  */
 
@@ -38,7 +38,7 @@ struct _PredefinedAddr
 
 extern const struct _PredefinedAddr PredefinedAddr[];
 
-#define PREDEFINED_ADDRESS_NUM 21
+#define PREDEFINED_ADDRESS_NUM 28
 
 #define PREDEFINED_ADDR_WILDCARD_INDEX 0
 

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 1996-2026 Mikhail Markovskiy (klug) 2:5020/378
+ * Copyright (c) 1996-2027 Mikhail Markovskiy (klug) 2:5020/378
  * SPDX-License-Identifier: MIT
  */
 
@@ -31,6 +31,36 @@ void FreeNodeItemList()
         pNodeItemFirst = NULL;
 }
 
+#ifdef DEBUG
+void InsertNodeItemInHead(struct NodeItem* pNewNodeItem)
+{
+	if(pNewNodeItem == NULL) return;
+
+	pNewNodeItem->Next = pNodeItemFirst;
+	pNodeItemFirst = pNewNodeItem;
+}
+
+void InsertNodeItemInTail(struct NodeItem* pNewNodeItem)
+{
+	if(pNewNodeItem == NULL) return;
+
+	if(pNodeItemFirst)
+	{
+		pNodeItem = pNodeItemFirst;
+		pNodeItemAux = NULL;
+
+		while(pNodeItem)
+		{
+			pNodeItemAux = pNodeItem;
+			pNodeItem = pNodeItem->Next;
+		}
+
+		pNodeItemAux->Next = pNewNodeItem;
+	}
+	else pNodeItemFirst = pNewNodeItem;
+}
+#endif
+
 void InsertNodeItemAfterCurrent(struct NodeItem* pNew, struct NodeItem* pCurrent)
 {
 	if(pCurrent)
@@ -45,9 +75,39 @@ void InsertNodeItemAfterCurrent(struct NodeItem* pNew, struct NodeItem* pCurrent
 	}
 }
 
+int NodeCmp(const struct NodeItem* pN1, const struct NodeItem* pN2)
+{
+	int res = AddrCmp(&pN1->Addr, &pN2->Addr);
+
+	if(res) return res;								// addresses are not equal
+
+	if( !(pN1->TypeMask & N_GROUP) && !(pN2->TypeMask & N_GROUP) ) return 0;	// addresses are equal and these are plain addresses
+
+	// addresses are equal, but these are group addresses, therefore need to compare group masks
+	uint16_t GroupMask1 = pN1->TypeMask & N_PREDEFINED_GROUP_MASK;
+	uint16_t GroupMask2 = pN2->TypeMask & N_PREDEFINED_GROUP_MASK;
+
+	if(GroupMask1 < GroupMask2) return -1;
+	if(GroupMask1 > GroupMask2) return 1;
+
+	return 0;
+}
+
+int isNodeBelongsToNodeGroupOrEqual(const struct NodeItem* pPlainNode, const struct NodeItem* pGroupNode)	// 1 if PlainNode == GroupNode strictly or PlainNode belong to GroupNode
+{
+	if( !isAddrBelongsToGroupOrEqual(&pPlainNode->Addr, &pGroupNode->Addr) ) return 0;
+
+	if( (pPlainNode->TypeMask & N_PREDEFINED_GROUP_MASK) == (pGroupNode->TypeMask & N_PREDEFINED_GROUP_MASK) ) return 1;
+
+	if( (pPlainNode->TypeMask & N_FAILED) && (pGroupNode->TypeMask & N_FAILED) ) return 1;
+
+	return 0;
+}
+
 void InsertNodeItemList(struct NodeItem* pNewNodeItem)
 {
-	uint16_t FailedBit = (pNewNodeItem->TypeMask & N_FAILED);
+	if(pNewNodeItem == NULL) return;
+
 	int res = -1;
 
 	pNodeItem = pNodeItemFirst;
@@ -56,7 +116,7 @@ void InsertNodeItemList(struct NodeItem* pNewNodeItem)
 	if(pNewNodeItem->TypeMask & N_SKIP)
 	{
 		// go through the "skip section" and stop if list is ended, or if section is ended, or if strictly matched address is found
-		while(pNodeItem && (pNodeItem->TypeMask & N_SKIP) && ( (res = AddrCmp(&pNodeItem->Addr, &pNewNodeItem->Addr)) < 0 ))
+		while(pNodeItem && (pNodeItem->TypeMask & N_SKIP) && ( (res = NodeCmp(pNodeItem, pNewNodeItem)) < 0 ))
 		{
 			pNodeItemAux = pNodeItem;
 			pNodeItem = pNodeItem->Next;
@@ -77,7 +137,7 @@ void InsertNodeItemList(struct NodeItem* pNewNodeItem)
 
 		while(pNodeItem) 					// go through the rest of the list
 		{
-			if(isAddrBelongsToGroupOrEqual(&pNodeItem->Addr, &pNewNodeItem->Addr) && ((pNodeItem->TypeMask & N_FAILED) == FailedBit))
+			if(isNodeBelongsToNodeGroupOrEqual(pNodeItem, pNewNodeItem))
 			{						// found address equal or belongs to address inserted just now in "skip section"
 				pNodeItemAux->Next = pNodeItem->Next;   // remove founded item from list
 				DeleteNodeItem(pNodeItem);		// delete it
@@ -94,7 +154,7 @@ void InsertNodeItemList(struct NodeItem* pNewNodeItem)
 	{
 		while(pNodeItem && (pNodeItem->TypeMask & N_SKIP) )	// go through the "skip section"
 		{
-			if(isAddrBelongsToGroupOrEqual(&pNewNodeItem->Addr, &pNodeItem->Addr) && ((pNodeItem->TypeMask & N_FAILED) == FailedBit))
+			if(isNodeBelongsToNodeGroupOrEqual(pNewNodeItem, pNodeItem))
 			{						// found address in "skip section" that is equal to or is the group to which the new address belongs
 				DeleteNodeItem(pNewNodeItem);		// don't add new item to list, delete it and exit
 				return;
@@ -109,13 +169,11 @@ void InsertNodeItemList(struct NodeItem* pNewNodeItem)
 		// go through the "not skip section" and stop if list is ended, or strictly matched address is found
 		while(pNodeItem)
 		{
-			if(!FailedBit && (pNodeItem->TypeMask & N_FAILED)) break;	// "not failed" must be befire "failed"
-
-			res = AddrCmp(&pNodeItem->Addr, &pNewNodeItem->Addr);
+			res = NodeCmp(pNodeItem, pNewNodeItem);
 
 			if(res > 0) break;
 
- 			if(!res && ((pNodeItem->TypeMask & N_FAILED) == FailedBit))
+ 			if(!res)
 			{
 				DeleteNodeItem(pNewNodeItem);		// strict match found, this is duplicate address, delete new item
 				return;

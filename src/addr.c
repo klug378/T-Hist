@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 1996-2026 Mikhail Markovskiy (klug) 2:5020/378
+ * Copyright (c) 1996-2027 Mikhail Markovskiy (klug) 2:5020/378
  * SPDX-License-Identifier: MIT
  */
 
@@ -16,32 +16,39 @@
 
 const struct _PredefinedAddr PredefinedAddr[PREDEFINED_ADDRESS_NUM] =
 {
-{ 12, "All sessions", PREDEFINED_ADDR_WILDCARD_ALL, N_GROUP  },
-{  7, "*:*/*.*"     , PREDEFINED_ADDR_WILDCARD_ALL, N_GROUP  },
-{  7, "#:#/#.#"     , PREDEFINED_ADDR_WILDCARD_ALL, N_GROUP  },
-{  3, "All"	    , PREDEFINED_ADDR_WILDCARD_ALL, N_GROUP  },
-{ 11, "Failed only" , PREDEFINED_ADDR_WILDCARD_ALL, N_GROUP | N_FAILED },
-{  6, "Failed"	    , PREDEFINED_ADDR_WILDCARD_ALL, N_GROUP | N_FAILED },
-{ 10, "Unresolved"  , PREDEFINED_ADDR_ZERO        , N_FAILED },
-{ 10, "Unresolved"  , PREDEFINED_ADDR_ZERO        , 0	     },
-{  9, "Undefined"   , PREDEFINED_ADDR_ZERO        , N_FAILED },
-{  7, "Unknown"     , PREDEFINED_ADDR_ZERO        , N_FAILED },
-{  4, "None"        , PREDEFINED_ADDR_ZERO        , N_FAILED },
-{  7, "0:0/0.0"     , PREDEFINED_ADDR_ZERO        , N_FAILED },
-{  6, "0:0/0."      , PREDEFINED_ADDR_ZERO        , N_FAILED },
-{  5, "0:0/0"       , PREDEFINED_ADDR_ZERO        , N_FAILED },
-{  4, "0:0/"        , PREDEFINED_ADDR_ZERO        , N_FAILED },
-{  3, "0:0"         , PREDEFINED_ADDR_ZERO        , N_FAILED },
-{  2, "0:"          , PREDEFINED_ADDR_ZERO        , N_FAILED },
-{  5, "0/0.0"       , PREDEFINED_ADDR_ZERO        , N_FAILED },
-{  4, "0/0."        , PREDEFINED_ADDR_ZERO        , N_FAILED },
-{  3, "0/0"         , PREDEFINED_ADDR_ZERO        , N_FAILED },
-{  2, "0/"          , PREDEFINED_ADDR_ZERO        , N_FAILED }
+{ 12, "All sessions"	, PREDEFINED_ADDR_WILDCARD_ALL, N_GROUP  },
+{  7, "*:*/*.*"		, PREDEFINED_ADDR_WILDCARD_ALL, N_GROUP  },
+{  7, "#:#/#.#"     	, PREDEFINED_ADDR_WILDCARD_ALL, N_GROUP  },
+{  3, "All"		, PREDEFINED_ADDR_WILDCARD_ALL, N_GROUP  },
+{ 15, "Failed sessions"	, PREDEFINED_ADDR_WILDCARD_ALL, N_ALL_FAILED_GROUP	},
+{  6, "Failed"		, PREDEFINED_ADDR_WILDCARD_ALL, N_ALL_FAILED_GROUP	},
+{ 15, "Normal sessions"	, PREDEFINED_ADDR_WILDCARD_ALL, N_ALL_NORMAL_GROUP	},
+{  6, "Normal"		, PREDEFINED_ADDR_WILDCARD_ALL, N_ALL_NORMAL_GROUP	},
+{ 10, "Successful"	, PREDEFINED_ADDR_WILDCARD_ALL, N_ALL_NORMAL_GROUP	},
+{  9, "Protected"	, PREDEFINED_ADDR_WILDCARD_ALL, N_ALL_PROTECTED_GROUP	},
+{ 11, "Unprotected"	, PREDEFINED_ADDR_WILDCARD_ALL, N_ALL_UNPROTECTED_GROUP	},
+{  6, "Listed"		, PREDEFINED_ADDR_WILDCARD_ALL, N_ALL_LISTED_GROUP	},
+{  8, "Unlisted"	, PREDEFINED_ADDR_WILDCARD_ALL, N_ALL_UNLISTED_GROUP	},
+{ 10, "Unresolved"	, PREDEFINED_ADDR_ZERO        , N_FAILED },
+{ 10, "Unresolved"	, PREDEFINED_ADDR_ZERO        , 0	 },
+{  9, "Undefined"	, PREDEFINED_ADDR_ZERO        , N_FAILED },
+{  7, "Unknown"		, PREDEFINED_ADDR_ZERO        , N_FAILED },
+{  4, "None"		, PREDEFINED_ADDR_ZERO        , N_FAILED },
+{  7, "0:0/0.0"		, PREDEFINED_ADDR_ZERO        , N_FAILED },
+{  6, "0:0/0."		, PREDEFINED_ADDR_ZERO        , N_FAILED },
+{  5, "0:0/0"		, PREDEFINED_ADDR_ZERO        , N_FAILED },
+{  4, "0:0/"		, PREDEFINED_ADDR_ZERO        , N_FAILED },
+{  3, "0:0"		, PREDEFINED_ADDR_ZERO        , N_FAILED },
+{  2, "0:"		, PREDEFINED_ADDR_ZERO        , N_FAILED },
+{  5, "0/0.0"		, PREDEFINED_ADDR_ZERO        , N_FAILED },
+{  4, "0/0."		, PREDEFINED_ADDR_ZERO        , N_FAILED },
+{  3, "0/0"		, PREDEFINED_ADDR_ZERO        , N_FAILED },
+{  2, "0/"		, PREDEFINED_ADDR_ZERO        , N_FAILED }
 };
 
-#define N_PREDEFINED_MASK (N_GROUP | N_FAILED)
-
 #endif
+
+#define MAX_ADDR_LEN 24			// 23 == strlen("32767:32767/32767.32767") and optional char '!'
 
 // =========================================================================================== 
 
@@ -55,8 +62,12 @@ char* sPrintAddrField(char* str, int16_t n)
 
 int sPrintAddr(const struct _addr* pAddr, uint16_t TypeMask, char* buffer, int length)
 {
-	memset(buffer, ' ', 23);		// 23 == strlen("32767:32767/32767.32767")
-	buffer[23] = 0;
+
+	memset(buffer, ' ', MAX_ADDR_LEN);
+	buffer[MAX_ADDR_LEN] = 0;
+
+	char* p = buffer;
+	if(TypeMask & N_SKIP) *p++ = '!';
 
 #if defined(_T_HIST) || defined(_LNKSTAT)
 
@@ -64,16 +75,20 @@ int sPrintAddr(const struct _addr* pAddr, uint16_t TypeMask, char* buffer, int l
 
 	for(i = 0; i < PREDEFINED_ADDRESS_NUM; i++)
 		if( !memcmp(pAddr, &PredefinedAddr[i].Addr_u64, sizeof(struct _addr))
-		  && ((TypeMask & N_PREDEFINED_MASK) == PredefinedAddr[i].TypeMask) ) break;
+		  && ((TypeMask & N_PREDEFINED_GROUP_MASK) == PredefinedAddr[i].TypeMask) ) break;
 
 	if(i < PREDEFINED_ADDRESS_NUM)
 	{
-		memcpy(buffer, PredefinedAddr[i].Name, PredefinedAddr[i].Len);
+		memcpy(p, PredefinedAddr[i].Name, PredefinedAddr[i].Len);
+		if(length < 1 || length > MAX_ADDR_LEN) length = PredefinedAddr[i].Len + (p - buffer);
 		buffer[length] = 0;
 		return length;
 	}
 #endif
-	char* p = sPrintAddrField(buffer, pAddr->Zone);
+
+	if(length < 1 || length > MAX_ADDR_LEN) length = MAX_ADDR_LEN;
+
+	p = sPrintAddrField(p, pAddr->Zone);
 
 	*p++ = ':';
 	p = sPrintAddrField(p, pAddr->Net);
@@ -194,9 +209,9 @@ int ParseAddr(const char* str, struct _addr* pAddr)
 	    int i = 0;
 	    while(isInString(str[i], "0123456789#*:/.")) i++;
 
-	    if(i > 23 || isNotAddrBreakChar(str[i])) return 1;	// 23 chars in "32767:32767/32767.32767"
+	    if(i > MAX_ADDR_LEN || isNotAddrBreakChar(str[i])) return 1;
 
-	    char buffer[24];
+	    char buffer[MAX_ADDR_LEN + 1];
 	    strncpy(buffer, str, i);
 	    buffer[i] = 0;
 

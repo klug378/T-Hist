@@ -1,7 +1,7 @@
-#define PROG_VER "1.10.0"
+#define PROG_VER "1.11.0"
 
 /*
- * Copyright (c) 1996-2026 Mikhail Markovskiy (klug) 2:5020/378
+ * Copyright (c) 1996-2027 Mikhail Markovskiy (klug) 2:5020/378
  * SPDX-License-Identifier: MIT
  */
 
@@ -32,7 +32,7 @@
 
 #define FULL_PROG_NAME PROG_NAME " " PROG_VER "/" PROG_OS
 #define MY_SIGN " by Mikhail Markovskiy (klug) 2:5020/378"
-#define MY_COPYRIGHT  "Copyright (c) 1996-2026 Mikhail Markovskiy (klug) 2:5020/378."
+#define MY_COPYRIGHT  "Copyright (c) 1996-2027 Mikhail Markovskiy (klug) 2:5020/378."
 #define COMMON_HEADER " for Binkd, qico 0.60.2+, T-Mail, Argus, Internet Rex, FrontDoor,\nBink/+, FhMail, BinkleyTerm-XE, The Brake!, KittenMail, DVMmail, XMail32, BasicMail.\n" MY_COPYRIGHT "\n\n"
 #define COMMON_HELP "\n\n  -h, --help, -help, -?    Show this help message\n\nIf no binary-log is specified, the ones from the configuration file will be processed.\nIf binary-logs are specified both in the command line and in the configuration file, they will be processed all.\n";
 

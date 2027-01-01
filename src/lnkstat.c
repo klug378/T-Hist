@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 1996-2026 Mikhail Markovskiy (klug) 2:5020/378
+ * Copyright (c) 1996-2027 Mikhail Markovskiy (klug) 2:5020/378
  * SPDX-License-Identifier: MIT
  */
 
@@ -329,6 +329,8 @@ int main(int argc, char** argv)
 
         unsigned int ParseSection = 0;
         int Days = 0;
+
+	bool bAllowCountProtected = true, bAllowCountListed = true;
 	bool bNoOneFileProcessedYet = true, bNoPreviousHistory = false; 
         bool bBinkPlusFirstFile = false;
 
@@ -386,7 +388,7 @@ int main(int argc, char** argv)
                   	case 'd':				// Days for statistics
                         	Days = atoi(pstr);
                         	pdays = *argv;
-                        	if(Days < 0) ProgExit("Invalid number of days: %s", pdays, -1);
+                        	if(Days < 0) ProgExit("Invalid number of days: %s\n", pdays, -1);
 	                        break;
 
                   	case 'e':				// End date
@@ -628,7 +630,7 @@ int main(int argc, char** argv)
                         CreateNewListItem();
                         if(!AddLogFileNameToListItem(pstr)
 			    || (isMailerBinkd(pLineItem->Mailer) && !pLineItem->LinesIn && !pLineItem->LinesOut)
-			  ) ProgExit("Invalid binary log name: %s", pstr, -1);
+			  ) ProgExit("Invalid binary log name: %s\n", pstr, -1);
 			bNoOneFileProcessedYet = false;
 		}
         }
@@ -639,7 +641,7 @@ int main(int argc, char** argv)
                 fprintf(stderr, "Invalid date interval\nBegin: %s", asctime(&TM));
 
 		safe_gmtime(&StopTimestamp, &TM);
-                ProgExit("End:   %s", asctime(&TM), -1);
+                ProgExit("End:   %s\n", asctime(&TM), -1);
         }
 
 // ==== Config file processing ======================================================================================
@@ -689,7 +691,7 @@ int main(int argc, char** argv)
 			{
 				if( isdigit(*pstr) || ((*pstr == '-' || *pstr == '+') && isdigit(pstr[1])) ) k = atoi(pstr);
 
-				if(k > 23 || k < -23) ProgExit("Invalid 'TimeShift' value: %s", pstr, -1);
+				if(k > 23 || k < -23) ProgExit("Invalid 'TimeShift' value: %s\n", pstr, -1);
 			}
 
                         if(ParseSection == PARSE_LINE_KEY) pLineItem->TimeShift = k;
@@ -788,8 +790,8 @@ int main(int argc, char** argv)
             fclose(fl);
 	    fl = NULL;
 
-	    if(bNoOneFileProcessedYet) ProgExit("No binary logs defined.", NULL, -1);
-	    if(bNoPreviousHistory) ProgExit("No binary log defined in last [LINE] section.", NULL, -1);
+	    if(bNoOneFileProcessedYet) ProgExit("No binary logs defined.\n", NULL, -1);
+	    if(bNoPreviousHistory) ProgExit("No binary log defined in last [LINE] section.\n", NULL, -1);
 
 	}
 	else
@@ -928,6 +930,9 @@ int main(int argc, char** argv)
 
 	  CurrentMailer = pLineItem->Mailer;
 
+	  if( !isMailerMarkProtectedSessions(CurrentMailer) ) bAllowCountProtected = false;
+	  if( !isMailerMarkListedSessions(CurrentMailer)    ) bAllowCountListed    = false;
+
 	  bNoOneFileProcessedYet = false;
 
 Loop:
@@ -994,19 +999,109 @@ Loop:
 				}
 			}
 
+			if(isAddrZero(&Record.Addr)) CurrentSessionType &= ~(SES_LISTED | SES_PROT | SES_OK);
+
 			Record.SessionType = CurrentSessionType;
 
 			unsigned int bMatchedNotInGroup = 0;
 
                         for(pNodeItem = pNodeItemFirst; pNodeItem; pNodeItem = pNodeItem->Next)
+			{
+			    if((pNodeItem->TypeMask & N_TEXTBAD) && (CurrentSessionType & SES_OK) && Key[KEY_WIDESCREEN].value && !AddrCmp(&Record.Addr, &pNodeItem->Addr))
+			    {
+				pstr = Record.pText;
+				MyFree((void**) &pNodeItem->SystemName);
+				pNodeItem->SystemName = (char*)MyMalloc(strlen(pstr) + 1);
+				strcpy(pNodeItem->SystemName, pstr);
+				pNodeItem->TypeMask &= ~N_TEXTBAD;
+			    }
+
 			    if(isAddrBelongsToGroupOrEqual(&Record.Addr, &pNodeItem->Addr))
                             {
-                                if( (pNodeItem->TypeMask & N_SKIP)
-				    && (!(pNodeItem->TypeMask & N_FAILED) || !(CurrentSessionType & SES_OK)) ) break;
+				if(pNodeItem->TypeMask & N_GROUP)
+				{
+					uint16_t GroupBitMask = pNodeItem->TypeMask & N_PREDEFINED_GROUP_MASK;
 
-				if((pNodeItem->TypeMask & N_FAILED) && (CurrentSessionType & SES_OK)) continue;
+                                	if(pNodeItem->TypeMask & N_SKIP)
+					{
+				    		if(GroupBitMask == N_GROUP) break;	// no-predefined group
 
-                                if(bMatchedNotInGroup && !(pNodeItem->TypeMask & N_GROUP)) continue;
+				    		if(GroupBitMask == N_ALL_NORMAL_GROUP)
+						{
+							if(CurrentSessionType & SES_OK) break;
+							else continue;
+						}
+
+				    		if(GroupBitMask == N_ALL_FAILED_GROUP)
+						{
+							if(!(CurrentSessionType & SES_OK)) break;
+							else continue;
+						}
+
+						if(GroupBitMask == N_ALL_PROTECTED_GROUP)
+						{
+                                                	if( isMailerMarkProtectedSessions(CurrentMailer) && (CurrentSessionType & SES_PROT) ) break;
+							else continue;
+						}
+
+						if(GroupBitMask == N_ALL_UNPROTECTED_GROUP)
+						{
+                                                	if( isMailerMarkProtectedSessions(CurrentMailer) && !(CurrentSessionType & SES_PROT) ) break;
+							else continue;
+						}
+
+						if(GroupBitMask == N_ALL_LISTED_GROUP)
+						{
+                                                	if( isMailerMarkListedSessions(CurrentMailer) && (CurrentSessionType & SES_LISTED) ) break;
+							else continue;
+						}
+
+						if(GroupBitMask == N_ALL_UNLISTED_GROUP)
+						{
+                                                	if( isMailerMarkListedSessions(CurrentMailer) && !(CurrentSessionType & SES_LISTED) ) break;
+							else continue;
+						}
+					}
+					else
+					{
+			        		if( (GroupBitMask == N_ALL_NORMAL_GROUP) && !(CurrentSessionType & SES_OK) ) continue;
+
+						if( (GroupBitMask == N_ALL_FAILED_GROUP) &&  (CurrentSessionType & SES_OK) ) continue;
+
+						if(GroupBitMask == N_ALL_PROTECTED_GROUP)
+						{
+                                                	if( !isMailerMarkProtectedSessions(CurrentMailer) || !(CurrentSessionType & SES_PROT) ) continue;
+						}
+
+						if(GroupBitMask == N_ALL_UNPROTECTED_GROUP)
+						{
+                                                	if( !isMailerMarkProtectedSessions(CurrentMailer) || (CurrentSessionType & SES_PROT) ) continue;
+						}
+
+						if(GroupBitMask == N_ALL_LISTED_GROUP)
+						{
+                                                	if( !isMailerMarkListedSessions(CurrentMailer) || !(CurrentSessionType & SES_LISTED) ) continue;
+						}
+
+						if(GroupBitMask == N_ALL_UNLISTED_GROUP)
+						{
+                                                	if( !isMailerMarkListedSessions(CurrentMailer) || (CurrentSessionType & SES_LISTED) ) continue;
+						}
+					}
+				}
+				else
+				{
+                                	if(pNodeItem->TypeMask & N_SKIP)
+					{
+				    		if( !(pNodeItem->TypeMask & N_FAILED) || !(CurrentSessionType & SES_OK) )  break;
+					}
+					else
+					{
+						if(  (pNodeItem->TypeMask & N_FAILED) && (CurrentSessionType & SES_OK) )  continue;
+					}
+
+                                	if(bMatchedNotInGroup) continue;
+				}
 
                                 pNodeItem->TypeMask |= N_USED;
 
@@ -1041,34 +1136,22 @@ Loop:
 				{
 					if(*Record.pText)
 					{
-						if( !(pNodeItem->TypeMask & N_GROUP) )
+						if( !(pNodeItem->TypeMask & N_GROUP) && !(pNodeItem->SystemName) )
 						{
-							if(pNodeItem->SystemName)
-							{
-								if((pNodeItem->TypeMask & N_TEXTBAD) && (Record.SessionType & SES_OK))
-								{
-									MyFree((void**) &pNodeItem->SystemName);
-									pstr = Record.pText;
-									pNodeItem->SystemName = (char*)MyMalloc(strlen(pstr) + 1);
-									strcpy(pNodeItem->SystemName, pstr);
-									pNodeItem->TypeMask &= ~N_TEXTBAD;
-								}
-							}
-							else
-							{
-								pstr = Record.pText;
-								pNodeItem->SystemName = (char*)MyMalloc(strlen(pstr) + 1);
-								strcpy(pNodeItem->SystemName, pstr);
-								if( !(Record.SessionType & SES_OK) ) pNodeItem->TypeMask |= N_TEXTBAD;
-							}
+							pstr = Record.pText;
+							pNodeItem->SystemName = (char*)MyMalloc(strlen(pstr) + 1);
+							strcpy(pNodeItem->SystemName, pstr);
+							if( !(CurrentSessionType & SES_OK) ) pNodeItem->TypeMask |= N_TEXTBAD;
 						}
 					}
-					else if(pNodeItem->SystemName) Record.pText = pNodeItem->SystemName;
+					else if( (CurrentSessionType & SES_OK) && (pNodeItem->SystemName) && !(pNodeItem->TypeMask & N_TEXTBAD) ) Record.pText = pNodeItem->SystemName;
 				}
 
                                 if(pNodeItem->TypeMask & N_GROUP)
                                 {
 					if(bMatchedNotInGroup) continue;
+
+//					pNodeItem->TypeMask |= N_EXPANDED;		// not used in LnkStat
 
                                         while((pNodeItemAux = pNodeItem->Next) && !(pNodeItemAux->TypeMask & N_GROUP)
 						&& (k = AddrCmp(&pNodeItemAux->Addr, &Record.Addr)) < 0
@@ -1115,10 +1198,41 @@ Loop:
                                         }
 
                                         if(CurrentSessionType & SES_OK) pLineItem->TotSesOk++;
+/*
+                                        if(CurrentSessionType & SES_PROT)
+                                        {
+						bProtectedPresent = true;
+                                                pNodeItem->TypeMask |= N_PROTECTED;
+                                                pLineItem->TotProtSes++;
+                                                pLineItem->TotBytesProtRcv += Record.BytesRcv;
+                                                pLineItem->TotBytesProtSnt += Record.BytesSnt;
+                                                pLineItem->TotProtSesTime += Record.SessionTime;
 
+                                                if(CurrentSessionType & SES_IN)
+                                                {
+							pLineItem->TotProtSesIn++;
+                                                        pLineItem->TotProtSesInTime += Record.SessionTime;
+                                                }
+
+                                                if(CurrentSessionType & SES_OUT)
+                                                {
+							pLineItem->TotProtSesOut++;
+                                                        pLineItem->TotProtSesOutTime += Record.SessionTime;
+                                                }
+
+                                                if(CurrentSessionType & SES_OK) pLineItem->TotProtSesOk++;
+                                        }
+
+                                        if(CurrentSessionType & SES_LISTED)
+					{
+						bListedPresent = true;
+						pNodeItem->TypeMask |= N_LISTED;
+					}
+*/
 					bMatchedNotInGroup = 1;
                                 }
                             }
+			}
                 }
           }
 
@@ -1177,11 +1291,33 @@ Loop:
           }
         }
 
-	if(bNoOneFileProcessedYet) ProgExit("No one binary log processed.", NULL, -1);
+	if(bNoOneFileProcessedYet) ProgExit("No one binary log processed.\n", NULL, -1);
 
         if(LastTimestampInStatistics < FirstTimestampInStatistics) ProgExit(NoSessionsFound, NULL, -1);
 
 // ==== Statistics processing ================================================================================================================================
+
+	for(pNodeItem = pNodeItemFirst; pNodeItem; pNodeItem = pNodeItem->Next)
+        {
+		if(pNodeItem->TypeMask & N_GROUP)
+		{
+			uint16_t GroupBitMask = pNodeItem->TypeMask & N_PREDEFINED_GROUP_MASK;
+
+			if( !bAllowCountProtected && ((GroupBitMask == N_ALL_PROTECTED_GROUP) || (GroupBitMask == N_ALL_UNPROTECTED_GROUP)) )
+			{
+				sPrintAddr(&pNodeItem->Addr, GroupBitMask, strbuff, 0);
+				fprintf(stderr, "At least one binary log does not have the ability to mark password protected sessions, therefore, the group '%s' is ignored\n", strbuff);
+				pNodeItem->TypeMask |= N_SKIP;
+			}
+
+			if( !bAllowCountListed && ((GroupBitMask == N_ALL_LISTED_GROUP) || (GroupBitMask == N_ALL_UNLISTED_GROUP)) )
+			{
+				sPrintAddr(&pNodeItem->Addr, GroupBitMask, strbuff, 0);
+				fprintf(stderr, "At least one binary log does not have the ability to mark listed sessions, therefore, the group '%s' is ignored\n", strbuff);
+				pNodeItem->TypeMask |= N_SKIP;
+			}
+		}
+	}
 
 	unsigned int Counter = 0, GroupCounter = 0;
 
